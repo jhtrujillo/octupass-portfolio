@@ -1,0 +1,2481 @@
+<USER_REQUEST>
+<html lang="en" data-theme="dark" style="" data-lt-installed="true"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Keep the private editor out of search: add a noindex meta ONLY on /editor
+     (or ?edit) so it never gets indexed, without touching the rest of the site.
+     Runs at head-parse time; Google renders JS so it sees the tag. Paired with
+     robots.txt Disallow: /editor. -->
+<script type="text/javascript" crossorigin="anonymous" async="" src="https://us-assets.i.posthog.com/static/array.js"></script><script>try{if(location.pathname.replace(/\/$/,'')==='/editor'||new URLSearchParams(location.search).has('edit')){var _r=document.createElement('meta');_r.name='robots';_r.content='noindex, nofollow';document.head.appendChild(_r);}}catch(e){}</script>
+<script>
+try{
+  /* dark is the default for first-time visitors; only an explicit 'light'
+     preference switches to the light look */
+  if(localStorage.getItem('theme-pref')==='light'){document.documentElement.classList.add('mode-light');}
+  else{document.documentElement.setAttribute('data-theme','dark');}
+}catch(e){document.documentElement.setAttribute('data-theme','dark');}
+</script>
+<style>html,body{background:#050711;}html.mode-light,html.mode-light body{background:#f7f7f7;}</style>
+<title>Pleurat Shala — Product Designer and AI Product Builder</title>
+<!-- SEO / social. These are the DEFAULT (homepage) tags that non-JS social
+     crawlers (LinkedIn, Slack, iMessage, X) read for every route. Per-route
+     <title>/description are also updated client-side in App.tsx for Google's
+     rendered pass + the browser tab. If the deployed domain isn't
+     www.pleurat.com, change the absolute URLs below (canonical + og:*). -->
+<meta name="description" content="Pleurat Shala — product designer with 10+ years across SaaS, brand and design systems, now building AI-native workflows. Selected work, case studies and contact.">
+<link rel="canonical" href="https://www.pleurat.com/">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pleurat Shala">
+<meta property="og:title" content="Pleurat Shala — Product Designer and AI Product Builder">
+<meta property="og:description" content="Pleurat Shala — product designer with 10+ years across SaaS, brand and design systems, now building AI-native workflows. Selected work, case studies and contact.">
+<meta property="og:url" content="https://www.pleurat.com/">
+<!-- A real 1200x630 card, drawn in the site's own hand (General Sans on the
+     ruled paper, amber plate). The portrait it replaces was 800x800 — square
+     in a 1.91:1 slot, so every link preview cropped it. -->
+<meta property="og:image" content="https://www.pleurat.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pleurat Shala — Product Designer, AI workflows. pleurat.com">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pleurat Shala — Product Designer and AI Product Builder">
+<meta name="twitter:description" content="Pleurat Shala — product designer with 10+ years across SaaS, brand and design systems, now building AI-native workflows. Selected work, case studies and contact.">
+<meta name="twitter:image" content="https://www.pleurat.com/assets/og.png">
+<meta name="twitter:image:alt" content="Pleurat Shala — Product Designer, AI workflows. pleurat.com">
+<!-- Who this site IS, for the knowledge graph: a Person and their WebSite.
+     Static in the head, so no crawler has to run a line of JS to learn it. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Person","@id":"https://www.pleurat.com/#person",
+  "name":"Pleurat Shala","jobTitle":"Product Designer",
+  "url":"https://www.pleurat.com/",
+  "image":"https://www.pleurat.com/assets/portrait.webp",
+  "description":"Product designer with 10+ years across SaaS, brand and design systems, building AI-native workflows.",
+  "knowsAbout":["Product design","Design systems","Brand design","AI workflows"],
+  "address":{"@type":"PostalAddress","addressLocality":"Pristina","addressCountry":"XK"},
+  "sameAs":["https://www.awwwards.com/Pleurats/","https://dribbble.com/Pleurat",
+   "https://www.linkedin.com/in/pleuratshala/","https://themeforest.net/user/pleuratt"]},
+ {"@type":"WebSite","@id":"https://www.pleurat.com/#website",
+  "url":"https://www.pleurat.com/","name":"Pleurat Shala",
+  "publisher":{"@id":"https://www.pleurat.com/#person"}}]}
+</script>
+
+<!-- Two preconnects, both for the FONT FILE hosts — those are the origins the
+     browser discovers late (only after each font CSS arrives). The CSS hosts
+     need no preconnect: their preload links below open the connection at the
+     same instant a preconnect would. More than ~4 preconnects is a net loss —
+     every TLS handshake competes with the render-blocking CSS for slow-4G
+     bandwidth, and Lighthouse flags it. -->
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin="">
+<!-- Load the font stylesheet WITHOUT blocking first paint: preload it as a
+     stylesheet, then flip rel→stylesheet once it arrives. `display=swap` (in the
+     URL) means text shows in the fallback face immediately and swaps in General
+     Sans when ready, so there's no invisible-text flash. <noscript> keeps it
+     working with JS disabled. -->
+<link rel="stylesheet" as="style" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" /></noscript>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<!-- The mono face, same pattern. This was an @import inside site.css, which
+     held first paint for a fetch the browser couldn't even start until the
+     main stylesheet had arrived. -->
+<link rel="stylesheet" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" /></noscript>
+
+<!-- Google Analytics 4. Same reasoning as PostHog below: the head of
+     index.html is every page, and the tag is async so it costs first paint
+     nothing. gtag's own `config` sends ONE page_view, at load — the route
+     changes are sent from RouteMeta in src/App.tsx alongside PostHog's. -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-3NT5LFZ30V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3NT5LFZ30V');
+</script>
+
+<!-- PostHog. In the head of index.html, which IS every page: the site is a
+     single document and the router swaps the tree underneath it, so this
+     loads once and covers every route. The loader appends its own async
+     script tag, so nothing here blocks first paint.
+
+     `capture_pageview: true` fires ONE $pageview, at load. A client-side
+     route change is not a page load and does not fire another, so the rest
+     are sent from RouteMeta in src/App.tsx — see the note there. Without
+     that, this would report the whole site as visits to whichever page the
+     visitor happened to open first. -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_BQsyp9X4PjYveL3GaRx82rL4GJ3MnY4xW94zoAFxB6F3", {
+    api_host: "https://us.i.posthog.com",
+    capture_pageview: true,
+    autocapture: true,
+    capture_dead_clicks: true,
+    rageclick: true,
+    persistence: 'localStorage+cookie'
+  });
+</script>
+  <script type="module" crossorigin="" src="/assets/index-CDzW9n6Q.js"></script>
+  <link rel="modulepreload" crossorigin="" href="/assets/react-dom-36navsnf.js">
+  <link rel="modulepreload" crossorigin="" href="/assets/router-5ag9yOgs.js">
+  <link rel="stylesheet" crossorigin="" href="/assets/index-sXIK4by5.css">
+  <link rel="modulepreload" crossorigin="" href="/assets/SiteHome-D8luYYgW.js">
+  <link rel="modulepreload" crossorigin="" href="/assets/index-CDzW9n6Q.js">
+  <link rel="modulepreload" crossorigin="" href="/assets/theme-DN0sbq22.js">
+  <link rel="modulepreload" crossorigin="" href="/assets/Commuter-DwX5t24I.js">
+  <link rel="modulepreload" crossorigin="" href="/assets/Ledger-D9uRVLyB.js">
+  <link rel="modulepreload" crossorigin="" href="/assets/asset-BaG-jDRI.js">
+  <link rel="modulepreload" crossorigin="" href="/assets/Console-CHtEQb_b.js">
+  <link rel="preload" as="style" href="/assets/theme-qXuSWLl_.css">
+<link rel="stylesheet" crossorigin="" href="/assets/theme-qXuSWLl_.css"><meta name="robots" content="index, follow"><script src="/_vercel/insights/script.js" data-sdkn="@vercel/analytics/react" data-sdkv="2.0.1" defer=""></script><style>@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdh18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdo18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdg18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdv18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdj18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdi18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSds18S0xR41.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidh18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkido18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidg18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidv18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidj18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidi18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkids18S0xR41.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7qsDJB9cme_xc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7jsDJB9cme_xc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7rsDJB9cme_xc.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7ksDJB9cme_xc.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7osDJB9cme_xc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7psDJB9cme_xc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7nsDJB9cme.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdh18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdo18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdg18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdv18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdj18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdi18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCds18S0xR41.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdh18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdo18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdg18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdv18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdj18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdi18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSds18S0xR41.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydh18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydo18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydg18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydv18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydj18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydi18S0xR41YDw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklyds18S0xR41.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wmhdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wkxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wmxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wlBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wmBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wmRdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wlxdu3cOWxw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmhdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwkxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwlBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmRdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwlxdu3cOWxw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qNa7lujVj9_mf.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qPK7lujVj9_mf.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qNK7lujVj9_mf.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qO67lujVj9_mf.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qN67lujVj9_mf.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qNq7lujVj9_mf.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qOK7lujVj9w.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwmhdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwkxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwmxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwlBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwmBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwmRdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwlxdu3cOWxw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwmhdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwkxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwmxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwlBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwmBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwmRdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwlxdu3cOWxw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwmhdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwkxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwmxdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwlBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwmBdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwmRdu3cOWxy40.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans Pro';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwlxdu3cOWxw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.ZD1LzV_5hhnbdBzBCTeC {
+z-index: 65536;
+}
+
+.BBAoAg1q8YTH2NGsa7Ui {
+font-family: 'Source Sans Pro'
+}
+
+@keyframes aqjkdtZawN5lryW5flKx {
+  from {
+    transform:rotate(0deg)
+  }
+  to {
+    transform:rotate(360deg)
+  }
+}
+
+.qEYyC4J5veWyiLaz9gNP {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  transition: none;
+  position: relative;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  vertical-align: baseline;
+  margin-bottom: 5.58px;
+  padding: 3px 18px;
+  font-family: "Source Sans Pro","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  background-image: none;
+  border-radius: 4px;
+  border: 1px solid #646363;
+  background-color: #fff;
+  box-shadow: 0 0 0 1px transparent;
+  color: #000;
+  transition: box-shadow ease-in-out .1s,background-color ease-in-out .1s;
+}
+
+.qEYyC4J5veWyiLaz9gNP svg {
+  width:1em;
+  height:1em;
+  vertical-align:middle
+}
+
+.qEYyC4J5veWyiLaz9gNP svg path:not(.ntvBF21SnsKwNa29Rg8A) {
+  transition:fill .2s ease-out;
+  fill:#666
+}
+
+
+.qEYyC4J5veWyiLaz9gNP svg circle.iy0BC5jhx6jMyzcvrLwf,
+.qEYyC4J5veWyiLaz9gNP svg path.iy0BC5jhx6jMyzcvrLwf{
+  fill:transparent;
+  stroke:#666
+}
+
+.qEYyC4J5veWyiLaz9gNP:last-child {
+  margin-right:0
+}
+
+.qEYyC4J5veWyiLaz9gNP svg {
+  min-width:1em;
+  margin-left:.2rem;
+  margin-right:.2rem
+}
+
+.qEYyC4J5veWyiLaz9gNP:hover,
+.qEYyC4J5veWyiLaz9gNP:focus,
+.qEYyC4J5veWyiLaz9gNP:focus-within,
+.qEYyC4J5veWyiLaz9gNP:active {
+  outline:none;
+  text-decoration:none;
+  color:#000;
+  background-color:#f7f7f7;
+  box-shadow:0 0 0 1px #5e34be;
+  text-decoration:none
+}
+
+.qEYyC4J5veWyiLaz9gNP:hover svg,
+.qEYyC4J5veWyiLaz9gNP:focus svg,
+.qEYyC4J5veWyiLaz9gNP:focus-within svg,
+.qEYyC4J5veWyiLaz9gNP:active svg {
+  width:1em;
+  height:1em;
+  vertical-align:middle
+}
+
+.qEYyC4J5veWyiLaz9gNP:hover svg path:not(.ntvBF21SnsKwNa29Rg8A),
+.qEYyC4J5veWyiLaz9gNP:focus svg path:not(.ntvBF21SnsKwNa29Rg8A),
+.qEYyC4J5veWyiLaz9gNP:focus-within svg path:not(.ntvBF21SnsKwNa29Rg8A),
+.qEYyC4J5veWyiLaz9gNP:active svg path:not(.ntvBF21SnsKwNa29Rg8A) {
+  transition:fill .2s ease-out;
+  fill:#000
+}
+
+.qEYyC4J5veWyiLaz9gNP:hover svg circle.iy0BC5jhx6jMyzcvrLwf,
+.qEYyC4J5veWyiLaz9gNP:hover svg path.iy0BC5jhx6jMyzcvrLwf,
+.qEYyC4J5veWyiLaz9gNP:focus svg circle.iy0BC5jhx6jMyzcvrLwf,
+.qEYyC4J5veWyiLaz9gNP:focus svg path.iy0BC5jhx6jMyzcvrLwf,
+.qEYyC4J5veWyiLaz9gNP:focus-within svg circle.iy0BC5jhx6jMyzcvrLwf,
+.qEYyC4J5veWyiLaz9gNP:focus-within svg path.iy0BC5jhx6jMyzcvrLwf,
+.qEYyC4J5veWyiLaz9gNP:active svg circle.iy0BC5jhx6jMyzcvrLwf,
+.qEYyC4J5veWyiLaz9gNP:active svg path.iy0BC5jhx6jMyzcvrLwf {
+  fill:transparent;
+  stroke:#000
+}
+
+.qEYyC4J5veWyiLaz9gNP:disabled {
+  cursor:not-allowed;
+  opacity:.8;
+  background-color:#fff;
+  box-shadow:0 0 0 1px transparent
+}
+
+.qEYyC4J5veWyiLaz9gNP+button,
+.qEYyC4J5veWyiLaz9gNP+.qEYyC4J5veWyiLaz9gNP {
+  margin-left:5.58px
+}
+.htXPkXdMWWcmr0_dul7A {
+  padding:0;
+  background-color:transparent;
+  border:0;
+  box-shadow:none;
+  color:#000
+}
+.htXPkXdMWWcmr0_dul7A:hover,
+.htXPkXdMWWcmr0_dul7A:focus,
+.htXPkXdMWWcmr0_dul7A:focus-within,
+.htXPkXdMWWcmr0_dul7A:active {
+  background-color:transparent;
+  border:0;
+  box-shadow:none;
+  color:#000;
+  text-decoration:underline
+}
+.htXPkXdMWWcmr0_dul7A:disabled {
+  text-decoration:none
+}
+.MvZ5MuRzqsBeDt5z0X1e svg {
+  margin-top: -5px;
+  margin-right:.75rem;
+  animation-name:aqjkdtZawN5lryW5flKx;
+  animation-duration:3s;
+  animation-iteration-count:infinite;
+  animation-timing-function:linear;
+  transform-origin:50% 50%
+}
+.MvZ5MuRzqsBeDt5z0X1e.Tz2rVjh6IjVdduJP08Qm svg use {
+  stroke:#fff
+}
+.ZChY5ShGlfvLluUVYdtA {
+  padding:9px 36px;
+  font-size:21.6px;
+  font-size:1.2rem
+}
+.L7kF1ZLpIeOYvvHdD7Dg {
+  padding:3.5px 7px;
+  font-size:14.4px;
+  font-size:.8rem
+}
+.c8FhE1WPTbl4j6Blh_Cw {
+  width:100%;
+  margin-left:0 !important
+}
+.Tz2rVjh6IjVdduJP08Qm {
+  border:0;
+  font-weight:300;
+  background-color:#5E33BF;
+  border:1px solid #5e34be;
+  box-shadow:0 0 0 1px transparent;
+  color:#fff
+}
+.Tz2rVjh6IjVdduJP08Qm svg {
+  width:1em;
+  height:1em;
+  vertical-align:middle
+}
+.Tz2rVjh6IjVdduJP08Qm svg path:not(.ntvBF21SnsKwNa29Rg8A) {
+  transition:fill .2s ease-out;
+  fill:#fff
+}
+.Tz2rVjh6IjVdduJP08Qm svg circle.iy0BC5jhx6jMyzcvrLwf,
+.Tz2rVjh6IjVdduJP08Qm svg path.iy0BC5jhx6jMyzcvrLwf {
+  fill:transparent;
+  stroke:#fff
+}
+.Tz2rVjh6IjVdduJP08Qm:hover,
+.Tz2rVjh6IjVdduJP08Qm:focus,
+.Tz2rVjh6IjVdduJP08Qm:focus-within,
+.Tz2rVjh6IjVdduJP08Qm:active {
+  color:#fff;
+  background-color:#6b40cc;
+  box-shadow:0 0 0 1px #5e34be
+}
+.Tz2rVjh6IjVdduJP08Qm:hover svg,
+.Tz2rVjh6IjVdduJP08Qm:focus svg,
+.Tz2rVjh6IjVdduJP08Qm:focus-within svg,
+.Tz2rVjh6IjVdduJP08Qm:active svg {
+  width:1em;
+  height:1em;
+  vertical-align:middle
+}
+.Tz2rVjh6IjVdduJP08Qm:hover svg path:not(.ntvBF21SnsKwNa29Rg8A),
+.Tz2rVjh6IjVdduJP08Qm:focus svg path:not(.ntvBF21SnsKwNa29Rg8A),
+.Tz2rVjh6IjVdduJP08Qm:focus-within svg path:not(.ntvBF21SnsKwNa29Rg8A),
+.Tz2rVjh6IjVdduJP08Qm:active svg path:not(.ntvBF21SnsKwNa29Rg8A) {
+  transition:fill .2s ease-out;
+  fill:#fff
+}
+.Tz2rVjh6IjVdduJP08Qm:hover svg circle.iy0BC5jhx6jMyzcvrLwf,
+.Tz2rVjh6IjVdduJP08Qm:hover svg path.iy0BC5jhx6jMyzcvrLwf,
+.Tz2rVjh6IjVdduJP08Qm:focus svg circle.iy0BC5jhx6jMyzcvrLwf,
+.Tz2rVjh6IjVdduJP08Qm:focus svg path.iy0BC5jhx6jMyzcvrLwf,
+.Tz2rVjh6IjVdduJP08Qm:focus-within svg circle.iy0BC5jhx6jMyzcvrLwf,
+.Tz2rVjh6IjVdduJP08Qm:focus-within svg path.iy0BC5jhx6jMyzcvrLwf,
+.Tz2rVjh6IjVdduJP08Qm:active svg circle.iy0BC5jhx6jMyzcvrLwf,
+.Tz2rVjh6IjVdduJP08Qm:active svg path.iy0BC5jhx6jMyzcvrLwf {
+  fill:transparent;
+  stroke:#fff
+}
+.Tz2rVjh6IjVdduJP08Qm:disabled {
+  background-color:#5E33BF;
+  box-shadow:0 0 0 1px transparent;
+  color:#fff
+}
+.K29Do4qZAslPSEk0asSZ {
+  min-height:auto;
+  width:1.75em;
+  height:1.75em;
+  margin:0 .5rem 0 0;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:50%;
+  background-color:transparent;
+  box-shadow:none
+}
+.K29Do4qZAslPSEk0asSZ svg {
+  width:1em;
+  height:1em;
+  vertical-align:middle
+}
+.K29Do4qZAslPSEk0asSZ svg path:not(.ntvBF21SnsKwNa29Rg8A) {
+  transition:fill .2s ease-out;
+  fill:#666
+}
+.K29Do4qZAslPSEk0asSZ svg circle.iy0BC5jhx6jMyzcvrLwf,
+.K29Do4qZAslPSEk0asSZ svg path.iy0BC5jhx6jMyzcvrLwf {
+  fill:transparent;
+  stroke:#666
+}
+.K29Do4qZAslPSEk0asSZ:hover svg,
+.K29Do4qZAslPSEk0asSZ:focus svg,
+.K29Do4qZAslPSEk0asSZ:focus-within svg,
+.K29Do4qZAslPSEk0asSZ:active svg {
+  width:1em;
+  height:1em;
+  vertical-align:middle
+}
+.K29Do4qZAslPSEk0asSZ:hover svg path:not(.ntvBF21SnsKwNa29Rg8A),
+.K29Do4qZAslPSEk0asSZ:focus svg path:not(.ntvBF21SnsKwNa29Rg8A),
+.K29Do4qZAslPSEk0asSZ:focus-within svg path:not(.ntvBF21SnsKwNa29Rg8A),
+.K29Do4qZAslPSEk0asSZ:active svg path:not(.ntvBF21SnsKwNa29Rg8A) {
+  transition:fill .2s ease-out;
+  fill:#5e34be
+}
+.K29Do4qZAslPSEk0asSZ:hover svg circle.iy0BC5jhx6jMyzcvrLwf,
+.K29Do4qZAslPSEk0asSZ:hover svg path.iy0BC5jhx6jMyzcvrLwf,
+.K29Do4qZAslPSEk0asSZ:focus svg circle.iy0BC5jhx6jMyzcvrLwf,
+.K29Do4qZAslPSEk0asSZ:focus svg path.iy0BC5jhx6jMyzcvrLwf,
+.K29Do4qZAslPSEk0asSZ:focus-within svg circle.iy0BC5jhx6jMyzcvrLwf,
+.K29Do4qZAslPSEk0asSZ:focus-within svg path.iy0BC5jhx6jMyzcvrLwf,
+.K29Do4qZAslPSEk0asSZ:active svg circle.iy0BC5jhx6jMyzcvrLwf,
+.K29Do4qZAslPSEk0asSZ:active svg path.iy0BC5jhx6jMyzcvrLwf {
+  fill:transparent;
+  stroke:#5e34be
+}
+.K29Do4qZAslPSEk0asSZ:disabled {
+  opacity:1;
+  background-color:#fff;
+  box-shadow:none
+}
+.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm {
+  background-color:#5E33BF;
+  border:1px solid #e9eaed;
+  box-shadow:0 0 0 1px transparent;
+  color:#fff
+}
+.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm svg {
+  width:1em;
+  height:1em;
+  vertical-align:middle
+}
+.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm svg path:not(.ntvBF21SnsKwNa29Rg8A) {
+  transition:fill .2s ease-out;
+  fill:#fff
+}
+.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm svg circle.iy0BC5jhx6jMyzcvrLwf,
+.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm svg path.iy0BC5jhx6jMyzcvrLwf {
+  fill:transparent;
+  stroke:#fff
+}
+.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm:hover,
+.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm:focus,
+.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm:focus-within,
+.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm:active {
+  background-color:#6b40cc;
+  box-shadow:0 0 0 1px #e9eaed
+}
+
+@keyframes KG9mWh693CBdLSEsKEEw {
+  0% {
+    transform: rotateZ(0deg);
+  }
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes aqjkdtZawN5lryW5flKx {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ZD1LzV_5hhnbdBzBCTeC {
+  z-index: 65536;
+}</style><style>.Yhs0neJe89LIyfkAJoxK {
+  overflow: visible;
+}
+
+.Yhs0neJe89LIyfkAJoxK:hover .ZhAn9j0umnIEipjxXmaw {
+  display: block;
+}
+
+.Ivj7JdNm5WGw6xA2l9yt {
+}
+
+.RA6W6tHqfGIgyq6FvHto {
+  background-color: #5e33bf !important;
+  color: #fff !important;
+  transform: translate3d(0, 0, 0) !important;
+  transition: background-color 0.2s ease-in !important;
+  cursor: pointer;
+}
+
+.RA6W6tHqfGIgyq6FvHto .df8AcRGrLBTeGlrI8Kpt svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.RA6W6tHqfGIgyq6FvHto .df8AcRGrLBTeGlrI8Kpt svg path:not(.MW1rWF7KNYwKqk4M7BZX) {
+  transition: fill 0.2s ease-out;
+  fill: #fff;
+}
+
+.RA6W6tHqfGIgyq6FvHto .df8AcRGrLBTeGlrI8Kpt svg circle.zgYLZOdQFmvl1k7yJoFd,
+.RA6W6tHqfGIgyq6FvHto .df8AcRGrLBTeGlrI8Kpt svg path.zgYLZOdQFmvl1k7yJoFd {
+  fill: transparent;
+  stroke: #fff;
+}
+
+.RA6W6tHqfGIgyq6FvHto:hover,
+.RA6W6tHqfGIgyq6FvHto:focus,
+.RA6W6tHqfGIgyq6FvHto:focus-within,
+.RA6W6tHqfGIgyq6FvHto:active {
+  background-color: #fff !important;
+  color: #5e33bf !important;
+  border: 1px solid #5e33bf !important;
+}
+
+.RA6W6tHqfGIgyq6FvHto:hover .df8AcRGrLBTeGlrI8Kpt svg,
+.RA6W6tHqfGIgyq6FvHto:focus .df8AcRGrLBTeGlrI8Kpt svg,
+.RA6W6tHqfGIgyq6FvHto:focus-within .df8AcRGrLBTeGlrI8Kpt svg,
+.RA6W6tHqfGIgyq6FvHto:active .df8AcRGrLBTeGlrI8Kpt svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.RA6W6tHqfGIgyq6FvHto:hover .df8AcRGrLBTeGlrI8Kpt svg path:not(.MW1rWF7KNYwKqk4M7BZX),
+.RA6W6tHqfGIgyq6FvHto:focus .df8AcRGrLBTeGlrI8Kpt svg path:not(.MW1rWF7KNYwKqk4M7BZX),
+.RA6W6tHqfGIgyq6FvHto:focus-within .df8AcRGrLBTeGlrI8Kpt svg path:not(.MW1rWF7KNYwKqk4M7BZX),
+.RA6W6tHqfGIgyq6FvHto:active .df8AcRGrLBTeGlrI8Kpt svg path:not(.MW1rWF7KNYwKqk4M7BZX) {
+  transition: fill 0.2s ease-out;
+  fill: #fff;
+}
+
+.RA6W6tHqfGIgyq6FvHto:hover .df8AcRGrLBTeGlrI8Kpt svg circle.zgYLZOdQFmvl1k7yJoFd,
+.RA6W6tHqfGIgyq6FvHto:hover .df8AcRGrLBTeGlrI8Kpt svg path.zgYLZOdQFmvl1k7yJoFd,
+.RA6W6tHqfGIgyq6FvHto:focus .df8AcRGrLBTeGlrI8Kpt svg circle.zgYLZOdQFmvl1k7yJoFd,
+.RA6W6tHqfGIgyq6FvHto:focus .df8AcRGrLBTeGlrI8Kpt svg path.zgYLZOdQFmvl1k7yJoFd,
+.RA6W6tHqfGIgyq6FvHto:focus-within .df8AcRGrLBTeGlrI8Kpt svg circle.zgYLZOdQFmvl1k7yJoFd,
+.RA6W6tHqfGIgyq6FvHto:focus-within .df8AcRGrLBTeGlrI8Kpt svg path.zgYLZOdQFmvl1k7yJoFd,
+.RA6W6tHqfGIgyq6FvHto:active .df8AcRGrLBTeGlrI8Kpt svg circle.zgYLZOdQFmvl1k7yJoFd,
+.RA6W6tHqfGIgyq6FvHto:active .df8AcRGrLBTeGlrI8Kpt svg path.zgYLZOdQFmvl1k7yJoFd {
+  fill: transparent;
+  stroke: #fff;
+}
+
+.c8ymIgiX1_X1KsA3H1tV {
+  background-color: #646363 !important;
+  color: #fff !important;
+  transform: translate3d(0, 0, 0) !important;
+  transition: background-color 0.2s ease-in !important;
+  cursor: pointer;
+}
+
+.c8ymIgiX1_X1KsA3H1tV .QzECqWHsQ0RPsvPBQcPg {
+  background-color: #9d9d9c !important;
+}
+
+.c8ymIgiX1_X1KsA3H1tV .QzECqWHsQ0RPsvPBQcPg svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.c8ymIgiX1_X1KsA3H1tV .QzECqWHsQ0RPsvPBQcPg svg path:not(.MW1rWF7KNYwKqk4M7BZX) {
+  transition: fill 0.2s ease-out;
+  fill: #fff;
+}
+
+.c8ymIgiX1_X1KsA3H1tV .QzECqWHsQ0RPsvPBQcPg svg circle.zgYLZOdQFmvl1k7yJoFd,
+.c8ymIgiX1_X1KsA3H1tV .QzECqWHsQ0RPsvPBQcPg svg path.zgYLZOdQFmvl1k7yJoFd {
+  fill: transparent;
+  stroke: #fff;
+}
+
+.c8ymIgiX1_X1KsA3H1tV:hover,
+.c8ymIgiX1_X1KsA3H1tV:focus,
+.c8ymIgiX1_X1KsA3H1tV:focus-within,
+.c8ymIgiX1_X1KsA3H1tV:active {
+  background-color: #9d9d9c !important;
+  color: #000 !important;
+}
+
+.c8ymIgiX1_X1KsA3H1tV:hover .QzECqWHsQ0RPsvPBQcPg svg,
+.c8ymIgiX1_X1KsA3H1tV:focus .QzECqWHsQ0RPsvPBQcPg svg,
+.c8ymIgiX1_X1KsA3H1tV:focus-within .QzECqWHsQ0RPsvPBQcPg svg,
+.c8ymIgiX1_X1KsA3H1tV:active .QzECqWHsQ0RPsvPBQcPg svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.c8ymIgiX1_X1KsA3H1tV:hover .QzECqWHsQ0RPsvPBQcPg svg path:not(.MW1rWF7KNYwKqk4M7BZX),
+.c8ymIgiX1_X1KsA3H1tV:focus .QzECqWHsQ0RPsvPBQcPg svg path:not(.MW1rWF7KNYwKqk4M7BZX),
+.c8ymIgiX1_X1KsA3H1tV:focus-within .QzECqWHsQ0RPsvPBQcPg svg path:not(.MW1rWF7KNYwKqk4M7BZX),
+.c8ymIgiX1_X1KsA3H1tV:active .QzECqWHsQ0RPsvPBQcPg svg path:not(.MW1rWF7KNYwKqk4M7BZX) {
+  transition: fill 0.2s ease-out;
+  fill: #fff;
+}
+
+.c8ymIgiX1_X1KsA3H1tV:hover .QzECqWHsQ0RPsvPBQcPg svg circle.zgYLZOdQFmvl1k7yJoFd,
+.c8ymIgiX1_X1KsA3H1tV:hover .QzECqWHsQ0RPsvPBQcPg svg path.zgYLZOdQFmvl1k7yJoFd,
+.c8ymIgiX1_X1KsA3H1tV:focus .QzECqWHsQ0RPsvPBQcPg svg circle.zgYLZOdQFmvl1k7yJoFd,
+.c8ymIgiX1_X1KsA3H1tV:focus .QzECqWHsQ0RPsvPBQcPg svg path.zgYLZOdQFmvl1k7yJoFd,
+.c8ymIgiX1_X1KsA3H1tV:focus-within .QzECqWHsQ0RPsvPBQcPg svg circle.zgYLZOdQFmvl1k7yJoFd,
+.c8ymIgiX1_X1KsA3H1tV:focus-within .QzECqWHsQ0RPsvPBQcPg svg path.zgYLZOdQFmvl1k7yJoFd,
+.c8ymIgiX1_X1KsA3H1tV:active .QzECqWHsQ0RPsvPBQcPg svg circle.zgYLZOdQFmvl1k7yJoFd,
+.c8ymIgiX1_X1KsA3H1tV:active .QzECqWHsQ0RPsvPBQcPg svg path.zgYLZOdQFmvl1k7yJoFd {
+  fill: transparent;
+  stroke: #fff;
+}</style><style>.zQ2oI6HGyJr41sAaSN6A {  
+  width: 195px !important;  
+}
+
+.CBjZQOrWgjhwajg6cNdt {
+  width: 210px !important;
+  margin-left:10px !important;
+}
+
+.yN40z2aRoGZzOKE8ARN3 {
+  position: absolute !important;
+  z-index: 9999999 !important;
+  height: 126px;
+  padding: 10px !important;
+  color: #111 !important;
+  background-color: #f0f0eb !important;
+  border-radius: 4px !important;  
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  -webkit-font-smoothing: antialiased;
+}
+.yN40z2aRoGZzOKE8ARN3 * {
+  font-family: inherit;
+}
+
+.zQ2oI6HGyJr41sAaSN6A:after {
+  content: "";
+  display: block !important;
+  position: absolute !important;
+  bottom: -5px !important;
+  left: 25% !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin-left: -3px !important;
+  border-top: 6px solid #f0f0eb !important;
+  border-left: 6px solid transparent !important;
+  border-right: 6px solid transparent !important;
+}
+
+.CBjZQOrWgjhwajg6cNdt:after {
+  content: "";
+  display: block !important;
+  position: absolute !important;
+  bottom: -10px !important;
+  left: 50% !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin-left: -3px !important;
+  border-top: 10px solid #f0f0eb !important;
+  border-left: 10px solid transparent !important;
+  border-right: 10px solid transparent !important;
+}
+
+.c22rusyRofQicH3i73oO {
+  margin: 0 0 5px;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  color: #111;
+}
+
+.MAtUQwoIbEYN6I2IW3iU {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #111;
+}
+.Dzpte9yA2frq_VJhi6CC {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.vCn6PTxk9sBIkF37FZ4Q {
+  display: flex !important;
+  align-items: center !important;
+  color: #111 !important;
+  margin-bottom: 0 !important;
+  line-height: 1.6 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+.qHjXL9KCgUmignnlCgjt {
+  margin-right: 0.5rem !important;
+  margin-top: -3px !important;
+}
+
+.qHjXL9KCgUmignnlCgjt svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+
+.qHjXL9KCgUmignnlCgjt svg path:not(.zFF4AleNIF_4DQ6TA9Ze) {
+  transition: fill 0.2s ease-out;
+  fill: #646363;
+}
+
+.qHjXL9KCgUmignnlCgjt svg circle.Dh3ou9W2aVNVDeowSDkG,
+.qHjXL9KCgUmignnlCgjt svg path.Dh3ou9W2aVNVDeowSDkG {
+  fill: transparent;
+  stroke: #646363;
+}
+
+.c5TyDaoqniVfBZ_t4fl6 {
+  color: #111 !important;
+  font-weight: 700 !important;
+}
+
+.vD1sKbEy4K_sdAhPfoZX {
+  font-weight: 700 !important;
+}
+
+.c5TyDaoqniVfBZ_t4fl6 .qHjXL9KCgUmignnlCgjt svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+
+.c5TyDaoqniVfBZ_t4fl6
+  .qHjXL9KCgUmignnlCgjt
+  svg
+  path:not(.zFF4AleNIF_4DQ6TA9Ze) {
+  transition: fill 0.2s ease-out;
+  fill: #111;
+}
+
+.vD1sKbEy4K_sdAhPfoZX
+  .qHjXL9KCgUmignnlCgjt
+  svg
+  path:not(.zFF4AleNIF_4DQ6TA9Ze) {
+  transition: fill 0.2s ease-out;
+  fill: #fff;
+}
+
+.c5TyDaoqniVfBZ_t4fl6 .qHjXL9KCgUmignnlCgjt svg circle.Dh3ou9W2aVNVDeowSDkG,
+.c5TyDaoqniVfBZ_t4fl6 .qHjXL9KCgUmignnlCgjt svg path.Dh3ou9W2aVNVDeowSDkG {
+  fill: transparent;
+  stroke: #fff;
+}
+
+.kW147OB4sedNGu2d6rGT {
+}
+
+.kW147OB4sedNGu2d6rGT .qHjXL9KCgUmignnlCgjt circle {
+  animation: 1.4s ease-in-out infinite both Buowibv1_rtZ58hAVORO;
+  display: block;
+  fill: transparent;
+  stroke: #111;
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 280;
+  stroke-width: 10px;
+  transform-origin: 50% 50%;
+}
+
+
+</style><style>@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdh18S0xR41YDw.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdo18S0xR41YDw.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdg18S0xR41YDw.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdv18S0xR41YDw.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdj18S0xR41YDw.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSdi18S0xR41YDw.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZYokSds18S0xR41.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidh18S0xR41YDw.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkido18S0xR41YDw.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidg18S0xR41YDw.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidv18S0xR41YDw.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidj18S0xR41YDw.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkidi18S0xR41YDw.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZMkids18S0xR41.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7qsDJB9cme_xc.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7jsDJB9cme_xc.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7rsDJB9cme_xc.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7ksDJB9cme_xc.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7osDJB9cme_xc.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7psDJB9cme_xc.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK1dSBYKcSV-LCoeQqfX1RYOo3qPZ7nsDJB9cme.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdh18S0xR41YDw.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdo18S0xR41YDw.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdg18S0xR41YDw.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdv18S0xR41YDw.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdj18S0xR41YDw.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCdi18S0xR41YDw.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZY4lCds18S0xR41.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdh18S0xR41YDw.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdo18S0xR41YDw.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdg18S0xR41YDw.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdv18S0xR41YDw.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdj18S0xR41YDw.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSdi18S0xR41YDw.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZclSds18S0xR41.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydh18S0xR41YDw.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydo18S0xR41YDw.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydg18S0xR41YDw.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydv18S0xR41YDw.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydj18S0xR41YDw.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklydi18S0xR41YDw.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:italic;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKwdSBYKcSV-LCoeQqfX1RYOo3qPZZklyds18S0xR41.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wmhdu3cOWxy40.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wkxdu3cOWxy40.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wmxdu3cOWxy40.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wlBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wmBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wmRdu3cOWxy40.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:200;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i94_wlxdu3cOWxw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmhdu3cOWxy40.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwkxdu3cOWxy40.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmxdu3cOWxy40.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwlBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmRdu3cOWxy40.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwlxdu3cOWxw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qNa7lujVj9_mf.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qPK7lujVj9_mf.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qNK7lujVj9_mf.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qO67lujVj9_mf.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qN67lujVj9_mf.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qNq7lujVj9_mf.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xK3dSBYKcSV-LCoeQqfX1RYOo3qOK7lujVj9w.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwmhdu3cOWxy40.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwkxdu3cOWxy40.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwmxdu3cOWxy40.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwlBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwmBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwmRdu3cOWxy40.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwlxdu3cOWxw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwmhdu3cOWxy40.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwkxdu3cOWxy40.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwmxdu3cOWxy40.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwlBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwmBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwmRdu3cOWxy40.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3ig4vwlxdu3cOWxw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwmhdu3cOWxy40.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwkxdu3cOWxy40.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwmxdu3cOWxy40.woff2) format("woff2");unicode-range:U+1F00-1FFF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwlBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwmBdu3cOWxy40.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwmRdu3cOWxy40.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Source Sans Pro";font-style:normal;font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/s/sourcesanspro/v22/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwlxdu3cOWxw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}.ZD1LzV_5hhnbdBzBCTeC{z-index:65536}.BBAoAg1q8YTH2NGsa7Ui{font-family:"Source Sans Pro"}@keyframes aqjkdtZawN5lryW5flKx{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.qEYyC4J5veWyiLaz9gNP{display:inline-flex;flex-wrap:nowrap;align-items:center;justify-content:center;transition:none;position:relative;overflow:hidden;transform:translate3d(0, 0, 0);vertical-align:baseline;margin-bottom:5.58px;padding:3px 18px;font-family:"Source Sans Pro","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;line-height:1.5;text-align:center;cursor:pointer;letter-spacing:.01em;text-decoration:none;background-image:none;border-radius:4px;border:1px solid #646363;background-color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,0);color:#000;transition:box-shadow ease-in-out .1s,background-color ease-in-out .1s}.qEYyC4J5veWyiLaz9gNP svg{width:1em;height:1em;vertical-align:middle}.qEYyC4J5veWyiLaz9gNP svg path:not(.ntvBF21SnsKwNa29Rg8A){transition:fill .2s ease-out;fill:#666}.qEYyC4J5veWyiLaz9gNP svg circle.iy0BC5jhx6jMyzcvrLwf,.qEYyC4J5veWyiLaz9gNP svg path.iy0BC5jhx6jMyzcvrLwf{fill:rgba(0,0,0,0);stroke:#666}.qEYyC4J5veWyiLaz9gNP:last-child{margin-right:0}.qEYyC4J5veWyiLaz9gNP svg{min-width:1em;margin-left:.2rem;margin-right:.2rem}.qEYyC4J5veWyiLaz9gNP:hover,.qEYyC4J5veWyiLaz9gNP:focus,.qEYyC4J5veWyiLaz9gNP:focus-within,.qEYyC4J5veWyiLaz9gNP:active{outline:none;text-decoration:none;color:#000;background-color:#f7f7f7;box-shadow:0 0 0 1px #5e34be;text-decoration:none}.qEYyC4J5veWyiLaz9gNP:hover svg,.qEYyC4J5veWyiLaz9gNP:focus svg,.qEYyC4J5veWyiLaz9gNP:focus-within svg,.qEYyC4J5veWyiLaz9gNP:active svg{width:1em;height:1em;vertical-align:middle}.qEYyC4J5veWyiLaz9gNP:hover svg path:not(.ntvBF21SnsKwNa29Rg8A),.qEYyC4J5veWyiLaz9gNP:focus svg path:not(.ntvBF21SnsKwNa29Rg8A),.qEYyC4J5veWyiLaz9gNP:focus-within svg path:not(.ntvBF21SnsKwNa29Rg8A),.qEYyC4J5veWyiLaz9gNP:active svg path:not(.ntvBF21SnsKwNa29Rg8A){transition:fill .2s ease-out;fill:#000}.qEYyC4J5veWyiLaz9gNP:hover svg circle.iy0BC5jhx6jMyzcvrLwf,.qEYyC4J5veWyiLaz9gNP:hover svg path.iy0BC5jhx6jMyzcvrLwf,.qEYyC4J5veWyiLaz9gNP:focus svg circle.iy0BC5jhx6jMyzcvrLwf,.qEYyC4J5veWyiLaz9gNP:focus svg path.iy0BC5jhx6jMyzcvrLwf,.qEYyC4J5veWyiLaz9gNP:focus-within svg circle.iy0BC5jhx6jMyzcvrLwf,.qEYyC4J5veWyiLaz9gNP:focus-within svg path.iy0BC5jhx6jMyzcvrLwf,.qEYyC4J5veWyiLaz9gNP:active svg circle.iy0BC5jhx6jMyzcvrLwf,.qEYyC4J5veWyiLaz9gNP:active svg path.iy0BC5jhx6jMyzcvrLwf{fill:rgba(0,0,0,0);stroke:#000}.qEYyC4J5veWyiLaz9gNP:disabled{cursor:not-allowed;opacity:.8;background-color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,0)}.qEYyC4J5veWyiLaz9gNP+button,.qEYyC4J5veWyiLaz9gNP+.qEYyC4J5veWyiLaz9gNP{margin-left:5.58px}.htXPkXdMWWcmr0_dul7A{padding:0;background-color:rgba(0,0,0,0);border:0;box-shadow:none;color:#000}.htXPkXdMWWcmr0_dul7A:hover,.htXPkXdMWWcmr0_dul7A:focus,.htXPkXdMWWcmr0_dul7A:focus-within,.htXPkXdMWWcmr0_dul7A:active{background-color:rgba(0,0,0,0);border:0;box-shadow:none;color:#000;text-decoration:underline}.htXPkXdMWWcmr0_dul7A:disabled{text-decoration:none}.MvZ5MuRzqsBeDt5z0X1e svg{margin-top:-5px;margin-right:.75rem;animation-name:aqjkdtZawN5lryW5flKx;animation-duration:3s;animation-iteration-count:infinite;animation-timing-function:linear;transform-origin:50% 50%}.MvZ5MuRzqsBeDt5z0X1e.Tz2rVjh6IjVdduJP08Qm svg use{stroke:#fff}.ZChY5ShGlfvLluUVYdtA{padding:9px 36px;font-size:21.6px;font-size:1.2rem}.L7kF1ZLpIeOYvvHdD7Dg{padding:3.5px 7px;font-size:14.4px;font-size:.8rem}.c8FhE1WPTbl4j6Blh_Cw{width:100%;margin-left:0 !important}.Tz2rVjh6IjVdduJP08Qm{border:0;font-weight:300;background-color:#5e33bf;border:1px solid #5e34be;box-shadow:0 0 0 1px rgba(0,0,0,0);color:#fff}.Tz2rVjh6IjVdduJP08Qm svg{width:1em;height:1em;vertical-align:middle}.Tz2rVjh6IjVdduJP08Qm svg path:not(.ntvBF21SnsKwNa29Rg8A){transition:fill .2s ease-out;fill:#fff}.Tz2rVjh6IjVdduJP08Qm svg circle.iy0BC5jhx6jMyzcvrLwf,.Tz2rVjh6IjVdduJP08Qm svg path.iy0BC5jhx6jMyzcvrLwf{fill:rgba(0,0,0,0);stroke:#fff}.Tz2rVjh6IjVdduJP08Qm:hover,.Tz2rVjh6IjVdduJP08Qm:focus,.Tz2rVjh6IjVdduJP08Qm:focus-within,.Tz2rVjh6IjVdduJP08Qm:active{color:#fff;background-color:#6b40cc;box-shadow:0 0 0 1px #5e34be}.Tz2rVjh6IjVdduJP08Qm:hover svg,.Tz2rVjh6IjVdduJP08Qm:focus svg,.Tz2rVjh6IjVdduJP08Qm:focus-within svg,.Tz2rVjh6IjVdduJP08Qm:active svg{width:1em;height:1em;vertical-align:middle}.Tz2rVjh6IjVdduJP08Qm:hover svg path:not(.ntvBF21SnsKwNa29Rg8A),.Tz2rVjh6IjVdduJP08Qm:focus svg path:not(.ntvBF21SnsKwNa29Rg8A),.Tz2rVjh6IjVdduJP08Qm:focus-within svg path:not(.ntvBF21SnsKwNa29Rg8A),.Tz2rVjh6IjVdduJP08Qm:active svg path:not(.ntvBF21SnsKwNa29Rg8A){transition:fill .2s ease-out;fill:#fff}.Tz2rVjh6IjVdduJP08Qm:hover svg circle.iy0BC5jhx6jMyzcvrLwf,.Tz2rVjh6IjVdduJP08Qm:hover svg path.iy0BC5jhx6jMyzcvrLwf,.Tz2rVjh6IjVdduJP08Qm:focus svg circle.iy0BC5jhx6jMyzcvrLwf,.Tz2rVjh6IjVdduJP08Qm:focus svg path.iy0BC5jhx6jMyzcvrLwf,.Tz2rVjh6IjVdduJP08Qm:focus-within svg circle.iy0BC5jhx6jMyzcvrLwf,.Tz2rVjh6IjVdduJP08Qm:focus-within svg path.iy0BC5jhx6jMyzcvrLwf,.Tz2rVjh6IjVdduJP08Qm:active svg circle.iy0BC5jhx6jMyzcvrLwf,.Tz2rVjh6IjVdduJP08Qm:active svg path.iy0BC5jhx6jMyzcvrLwf{fill:rgba(0,0,0,0);stroke:#fff}.Tz2rVjh6IjVdduJP08Qm:disabled{background-color:#5e33bf;box-shadow:0 0 0 1px rgba(0,0,0,0);color:#fff}.K29Do4qZAslPSEk0asSZ{min-height:auto;width:1.75em;height:1.75em;margin:0 .5rem 0 0;padding:0;border:1px solid rgba(0,0,0,0);border-radius:50%;background-color:rgba(0,0,0,0);box-shadow:none}.K29Do4qZAslPSEk0asSZ svg{width:1em;height:1em;vertical-align:middle}.K29Do4qZAslPSEk0asSZ svg path:not(.ntvBF21SnsKwNa29Rg8A){transition:fill .2s ease-out;fill:#666}.K29Do4qZAslPSEk0asSZ svg circle.iy0BC5jhx6jMyzcvrLwf,.K29Do4qZAslPSEk0asSZ svg path.iy0BC5jhx6jMyzcvrLwf{fill:rgba(0,0,0,0);stroke:#666}.K29Do4qZAslPSEk0asSZ:hover svg,.K29Do4qZAslPSEk0asSZ:focus svg,.K29Do4qZAslPSEk0asSZ:focus-within svg,.K29Do4qZAslPSEk0asSZ:active svg{width:1em;height:1em;vertical-align:middle}.K29Do4qZAslPSEk0asSZ:hover svg path:not(.ntvBF21SnsKwNa29Rg8A),.K29Do4qZAslPSEk0asSZ:focus svg path:not(.ntvBF21SnsKwNa29Rg8A),.K29Do4qZAslPSEk0asSZ:focus-within svg path:not(.ntvBF21SnsKwNa29Rg8A),.K29Do4qZAslPSEk0asSZ:active svg path:not(.ntvBF21SnsKwNa29Rg8A){transition:fill .2s ease-out;fill:#5e34be}.K29Do4qZAslPSEk0asSZ:hover svg circle.iy0BC5jhx6jMyzcvrLwf,.K29Do4qZAslPSEk0asSZ:hover svg path.iy0BC5jhx6jMyzcvrLwf,.K29Do4qZAslPSEk0asSZ:focus svg circle.iy0BC5jhx6jMyzcvrLwf,.K29Do4qZAslPSEk0asSZ:focus svg path.iy0BC5jhx6jMyzcvrLwf,.K29Do4qZAslPSEk0asSZ:focus-within svg circle.iy0BC5jhx6jMyzcvrLwf,.K29Do4qZAslPSEk0asSZ:focus-within svg path.iy0BC5jhx6jMyzcvrLwf,.K29Do4qZAslPSEk0asSZ:active svg circle.iy0BC5jhx6jMyzcvrLwf,.K29Do4qZAslPSEk0asSZ:active svg path.iy0BC5jhx6jMyzcvrLwf{fill:rgba(0,0,0,0);stroke:#5e34be}.K29Do4qZAslPSEk0asSZ:disabled{opacity:1;background-color:#fff;box-shadow:none}.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm{background-color:#5e33bf;border:1px solid #e9eaed;box-shadow:0 0 0 1px rgba(0,0,0,0);color:#fff}.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm svg{width:1em;height:1em;vertical-align:middle}.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm svg path:not(.ntvBF21SnsKwNa29Rg8A){transition:fill .2s ease-out;fill:#fff}.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm svg circle.iy0BC5jhx6jMyzcvrLwf,.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm svg path.iy0BC5jhx6jMyzcvrLwf{fill:rgba(0,0,0,0);stroke:#fff}.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm:hover,.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm:focus,.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm:focus-within,.K29Do4qZAslPSEk0asSZ.Tz2rVjh6IjVdduJP08Qm:active{background-color:#6b40cc;box-shadow:0 0 0 1px #e9eaed}@keyframes KG9mWh693CBdLSEsKEEw{0%{transform:rotateZ(0deg)}100%{transform:rotateZ(360deg)}}@keyframes aqjkdtZawN5lryW5flKx{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.ZD1LzV_5hhnbdBzBCTeC{z-index:65536}</style><style>.O2kKYom4PJdnrcnGyfli{z-index:65536}.vqLLjXCvIZqFf6By7FsC{margin:0px !important;padding:0px !important}.D14sb1esRO00iZ1nebmr{position:fixed;padding:0px;margin:0px;width:250px;height:100px;box-shadow:none;margin:0;padding:0;display:flex;flex-direction:column;bottom:30px;left:0;z-index:9999999999999}.D14sb1esRO00iZ1nebmr.jmxllJPgW9QEseF_vRoS{bottom:90px}.ussejiMsgWzhgro3ajrg{bottom:80px !important;left:20px !important}.LiGTdyntXC8pa1XtEx0l{border-top-left-radius:30px !important;border-bottom-left-radius:30px !important}.SNO5yrb7NobAstipiMDb{height:100px;width:250px;left:0px;bottom:0px;box-shadow:none;margin:0px;border:0px;background-color:rgba(0,0,0,0) !important;overflow:hidden}.aDFGVZWO3T4Y2VPKu1IJ{display:block;margin-left:-8px}.hCym1FzCCgnchmEHLh2m{bottom:0px;left:0px;width:245px;height:80px;z-index:2000;margin:0;background-color:rgba(0,0,0,0);box-shadow:none;transform:translateX(-155px)}.YyRq9ewDY2IoRu54yZUi{display:flex;align-items:center;justify-content:flex-end;position:fixed;left:0px;width:220px;height:60px;padding-left:15px;background-color:#646363;color:#fff;border-top-right-radius:30px;border-bottom-right-radius:30px;transition:all .2s ease-in;cursor:pointer}.suMsnHlxitgjuMG9mk9c{}.RF3Ft4wMCSGJSNMh4BQf{flex-grow:1;padding-right:20px;line-height:1.1;text-align:center;transition:opacity .2s ease-in;color:#fff;opacity:1}.TRRuEGZkYLlovFGRV4Bg{height:60px;margin-right:5px;margin-top:7px;border-radius:50%}.nmH3eZaEDNZYzltAf3I9{height:60px;margin-right:5px;margin-top:7px;border-radius:50%}.WLHFcMAIg7lJLH6HZFnr{width:60px;height:60px;margin-right:5px;margin-top:15px;border-radius:50%}._9rvR6bGxpo9OdTnXTR1{transition:transform .2s ease-in;transform:translateX(-155px)}._rPZrbFgvMZOpS5lclxw{transition:transform .2s ease-in;transform:translateX(0)}.L75gelpYh4_q7uSDTb2x{transition:transform .5s ease-out;transform:translateX(-260px)}.mlJ8rgJkvB_9abQfz6BZ{border:2px solid rgba(0,0,0,0);border-left:0;background-color:#5e33bf;border-left:0;font-size:22px}.mlJ8rgJkvB_9abQfz6BZ:hover{background-color:#5e33bf}.mlJ8rgJkvB_9abQfz6BZ .RF3Ft4wMCSGJSNMh4BQf{opacity:1}.lWkUu_3zoMartWQEOtNJ .RF3Ft4wMCSGJSNMh4BQf{opacity:0}.TLjRZPoo5DaC8kofv5i8 .RF3Ft4wMCSGJSNMh4BQf{opacity:1}.ZbdpEJU6Zi9G8AWLuw2d{transition:transform .2s ease-in;transform:translateX(-162.5px)}.B48hMquTcZ958Ijv64UB{opacity:.8;box-shadow:none;font-size:18px}.TLjRZPoo5DaC8kofv5i8{opacity:1;box-shadow:0 2px 4px 0 rgba(0,0,0,.5);background:#646363;font-size:18px}.PutPRtxMCwBXTIlJ1ERX{transition:transform .2s ease-in;transform:translateX(0)}.MZZI6CipqCZYqNKOU41z{display:none;position:absolute;width:20px;height:20px !important;color:#111;background-color:#f0f0eb;border:1px solid #111;border-radius:20px;line-height:20px;font-size:16px;top:0;right:0;z-index:4000;cursor:pointer}.MZZI6CipqCZYqNKOU41z:hover{display:block}.BYG4Q2WQqiz9_B9pi8bI{position:relative;left:-1px;top:-2px}</style><style>.g2yPL5PuP5YcxDAm6OHT {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 19999;
+}
+.TKXFYjyTT7BRVXk2l6uF a {
+    color: #5e33bf;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .TKXFYjyTT7BRVXk2l6uF a svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+  }
+  .TKXFYjyTT7BRVXk2l6uF a svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #5e33bf;
+  }
+  .TKXFYjyTT7BRVXk2l6uF a svg circle.gZCekxKuewhQhlBZDuJQ,
+  .TKXFYjyTT7BRVXk2l6uF a svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #5e33bf;
+  }
+  .TKXFYjyTT7BRVXk2l6uF a:hover,
+  .TKXFYjyTT7BRVXk2l6uF a:focus,
+  .TKXFYjyTT7BRVXk2l6uF a:focus-within,
+  .TKXFYjyTT7BRVXk2l6uF a:active {
+    color: #5e33bf;
+  }
+  .TKXFYjyTT7BRVXk2l6uF a:hover svg,
+  .TKXFYjyTT7BRVXk2l6uF a:focus svg,
+  .TKXFYjyTT7BRVXk2l6uF a:focus-within svg,
+  .TKXFYjyTT7BRVXk2l6uF a:active svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+  }
+  .TKXFYjyTT7BRVXk2l6uF a:hover svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .TKXFYjyTT7BRVXk2l6uF a:focus svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .TKXFYjyTT7BRVXk2l6uF a:focus-within svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .TKXFYjyTT7BRVXk2l6uF a:active svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #06512c;
+  }
+  .TKXFYjyTT7BRVXk2l6uF a:hover svg circle.gZCekxKuewhQhlBZDuJQ,
+  .TKXFYjyTT7BRVXk2l6uF a:hover svg path.gZCekxKuewhQhlBZDuJQ,
+  .TKXFYjyTT7BRVXk2l6uF a:focus svg circle.gZCekxKuewhQhlBZDuJQ,
+  .TKXFYjyTT7BRVXk2l6uF a:focus svg path.gZCekxKuewhQhlBZDuJQ,
+  .TKXFYjyTT7BRVXk2l6uF a:focus-within svg circle.gZCekxKuewhQhlBZDuJQ,
+  .TKXFYjyTT7BRVXk2l6uF a:focus-within svg path.gZCekxKuewhQhlBZDuJQ,
+  .TKXFYjyTT7BRVXk2l6uF a:active svg circle.gZCekxKuewhQhlBZDuJQ,
+  .TKXFYjyTT7BRVXk2l6uF a:active svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #fff;
+  }
+  .TKXFYjyTT7BRVXk2l6uF a:not([href]) {
+    opacity: 0.8;
+    cursor: not-allowed;
+    color: #fff !important;
+  }
+  .TKXFYjyTT7BRVXk2l6uF a.o53g2xMKPHItiQ_Pa50z {
+    color: #fff !important;
+  }
+  
+  .TKXFYjyTT7BRVXk2l6uF > :first-child {
+    margin-top: 0;
+  }
+  .TKXFYjyTT7BRVXk2l6uF > :last-child {
+    margin-bottom: 0;
+  }
+  
+  .N8JKKJ9GMp6XB25A3VK8 {
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: radial-gradient(150px at bottom 60px left 290px, transparent 99%, black 100%);
+    mask-image: radial-gradient(150px at bottom 60px left 290px, transparent 99%, black 100%);
+  }
+  
+  .WKlsVvzGQcaszJKQigkg {
+    background-color: rgba(255, 255, 255, 0.8);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  
+  .NFIyN4kDgBJX4_hCTjAo {
+    -webkit-mask-image: radial-gradient(350px at bottom 60px left 40px, transparent 99%, black 100%);
+    mask-image: radial-gradient(350px at bottom 60px left 40px, transparent 99%, black 100%);
+  }
+  
+  .xsQ_pBk79MDxlAtWKQ1i {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V {
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    min-height: 2.5em;
+    -webkit-transition: none;
+    transition: none;
+    position: relative;
+    overflow: hidden;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    vertical-align: middle;
+    padding: 6px 18px;
+    font-family: "Clarivate", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    background-image: none;
+    border-radius: 4px;
+    border: 1px solid #f3f9f6;
+    background-color: #f3f9f6;
+    color: #4a494a;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V svg,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #b0afb0;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #b0afb0;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:hover,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus-within,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:active,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:hover,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus-within,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:active {
+    outline: none;
+    text-decoration: none;
+    color: #4a494a;
+    background-color: #e9f4ee;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:hover svg,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus svg,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus-within svg,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:active svg,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:hover svg,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus svg,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus-within svg,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:active svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:hover svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus-within svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:active svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:hover svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus-within svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:active svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #4a494a;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:hover svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:hover svg path.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus svg path.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus-within svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:focus-within svg path.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:active svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:active svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:hover svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:hover svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus-within svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:focus-within svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:active svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:active svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #5e33bf;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V:disabled,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .pOV6BFePmeRb9zzOJ09V svg,
+  .YqtWBHxfSeuDDI4tBtJq .pOV6BFePmeRb9zzOJ09V svg {
+    margin-right: 0.75rem;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .ZFFejwogdbRltBtqgc3n svg,
+  .YqtWBHxfSeuDDI4tBtJq .ZFFejwogdbRltBtqgc3n svg {
+    margin-right: 0;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb {
+    min-height: auto;
+    width: 1.75em;
+    height: 1.75em;
+    margin: 0 0.5rem 0 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background-color: transparent;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:hover,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus-within,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:active,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:hover,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus-within,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:active {
+    border: 1px solid #f3f9f6;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .SlU_AzpYh4lpS86_AlqH,
+  .YqtWBHxfSeuDDI4tBtJq .SlU_AzpYh4lpS86_AlqH {
+    width: 100%;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z {
+    border: 0;
+    background-color: #f3f9f6;
+    color: #fff;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z svg,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #fff;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #fff;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:hover,
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:focus,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:hover,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:focus {
+    color: #fff;
+    background-color: #5e33bf;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:hover svg,
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:focus svg,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:hover svg,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:focus svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:hover svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:focus svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:hover svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:focus svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #fff;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:hover svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:hover svg path.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:focus svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .o53g2xMKPHItiQ_Pa50z:focus svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:hover svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:hover svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:focus svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .o53g2xMKPHItiQ_Pa50z:focus svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #fff;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .jrqth2DBy5Tfn6bolRG3,
+  .YqtWBHxfSeuDDI4tBtJq .jrqth2DBy5Tfn6bolRG3 {
+    padding: 9px 36px;
+    font-size: 21.6px;
+    font-size: 1.2rem;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb {
+    min-height: auto;
+    width: 2.5em;
+    height: 2.5em;
+    margin: 0 0.5rem 0 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background-color: transparent;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb svg,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb svg {
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: middle;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #5e33bf;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #5e33bf;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:hover,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus-within,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:active,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:hover,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus-within,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:active {
+    border: 1px solid #5e33bf;
+    background-color: #e9f4ee;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:hover svg,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus svg,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus-within svg,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:active svg,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:hover svg,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus svg,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus-within svg,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:active svg {
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: middle;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:hover svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus-within svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:active svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:hover svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus-within svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:active svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #5e33bf;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:hover svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:hover svg path.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus svg path.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus-within svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:focus-within svg path.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:active svg circle.gZCekxKuewhQhlBZDuJQ,
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:active svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:hover svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:hover svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus-within svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:focus-within svg path.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:active svg circle.gZCekxKuewhQhlBZDuJQ,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:active svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #5e33bf;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb:last-child,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb:last-child {
+    margin-right: 0;
+  }
+  #fj4Y2VBM_jUdoqg8vxxE .x_CwlUpfr3F8cJGqU9wb svg,
+  .YqtWBHxfSeuDDI4tBtJq .x_CwlUpfr3F8cJGqU9wb svg {
+    margin-right: 0;
+  }
+  
+  .WKlsVvzGQcaszJKQigkg {
+    background-color: rgba(255, 255, 255, 0.8);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .YqtWBHxfSeuDDI4tBtJq,
+  .y2eGkYbULQmLiDmmsaE_,
+  .G7McxXXrgjal0gygY7go,
+  .cA8Idbs6OA0BSmKw9Tam {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: "Clarivate", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .YqtWBHxfSeuDDI4tBtJq *:before,
+  .y2eGkYbULQmLiDmmsaE_ *:before,
+  .G7McxXXrgjal0gygY7go *:before,
+  .cA8Idbs6OA0BSmKw9Tam *:before,
+  .YqtWBHxfSeuDDI4tBtJq *:after,
+  .y2eGkYbULQmLiDmmsaE_ *:after,
+  .G7McxXXrgjal0gygY7go *:after,
+  .cA8Idbs6OA0BSmKw9Tam *:after {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+  
+  .eHXvC2pkWtoHh3fOdygK {
+    overflow: hidden !important;
+  }
+  
+  .N7GBO0t9WTd0OozV15Vh {
+    z-index: 70000000 !important;
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    height: 100vh;
+    width: 100vw;
+    background-color: #dadada;
+    opacity: 0.8;
+  }
+  
+  .xNhUX6MpP3eU4apTCdOF {
+    position: relative;
+    z-index: 80000000 !important;
+  }
+  
+  .YqtWBHxfSeuDDI4tBtJq {
+    position: fixed;
+    bottom: 30px;
+    left: 320px;
+    width: 350px;
+    z-index: 80000000;
+    padding: 15px;
+    background-color: #5e33bf;
+    border: 3px solid #5e33bf;
+    border-radius: 4px;
+    -webkit-box-shadow: 0 10px 15px 0 rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 15px 0 rgba(0, 0, 0, 0.3);
+  }
+  .YqtWBHxfSeuDDI4tBtJq:before,
+  .YqtWBHxfSeuDDI4tBtJq:after {
+    content: "";
+    position: absolute;
+  }
+  
+  .wP_d6sVNjv41TuoIOqgu {
+    top: 20vh;
+    left: 50vw;
+    margin-left: -175px;
+  }
+  
+  .y2eGkYbULQmLiDmmsaE_ {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    position: fixed;
+    min-width: 350px;
+    min-height: 350px;
+    z-index: 80000000;
+    padding: 15px;
+    background-color: #fff;
+    border: 10px dashed #696969;
+    border-radius: 4px;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    text-align: center;
+  }
+  .y2eGkYbULQmLiDmmsaE_ .MU1OWZXYSl7cGLHsourz {
+    padding-right: 0;
+  }
+  
+  .P8xmsluQbsK9kCB8J4TB:before {
+    top: 50%;
+    right: -50px;
+    width: 50px;
+    margin-top: -5px;
+    border-top: 5px solid #5e33bf;
+    border-bottom: 5px solid #5e33bf;
+  }
+  .P8xmsluQbsK9kCB8J4TB:after {
+    top: 50%;
+    right: -80px;
+    height: 0;
+    width: 0;
+    margin-top: -20px;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-left: 30px solid #5e33bf;
+  }
+  
+  .G6JUSg1GIC3pcwn4LtwJ:before {
+    top: 25px;
+    right: -50px;
+    width: 50px;
+    border-top: 5px solid #5e33bf;
+    border-bottom: 5px solid #5e33bf;
+  }
+  .G6JUSg1GIC3pcwn4LtwJ:after {
+    top: 10px;
+    right: -80px;
+    height: 0;
+    width: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-left: 30px solid #5e33bf;
+  }
+  
+  .TSVTVmbeKDsx1uaA3jwg:before {
+    bottom: 25px;
+    right: -50px;
+    width: 50px;
+    border-top: 5px solid #5e33bf;
+    border-bottom: 5px solid #5e33bf;
+  }
+  .TSVTVmbeKDsx1uaA3jwg:after {
+    bottom: 10px;
+    right: -80px;
+    height: 0;
+    width: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-left: 30px solid #5e33bf;
+  }
+  
+  .lXK6keKCXOgkCYRWTuuw:before {
+    top: 50%;
+    left: -50px;
+    width: 50px;
+    margin-top: -5px;
+    border-top: 5px solid #5e33bf;
+    border-bottom: 5px solid #5e33bf;
+  }
+  .lXK6keKCXOgkCYRWTuuw:after {
+    top: 50%;
+    left: -80px;
+    height: 0;
+    width: 0;
+    margin-top: -20px;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-right: 30px solid #5e33bf;
+  }
+  
+  .ziKSzAZaZuS7hitu2X8Z:before {
+    top: 25px;
+    left: -50px;
+    width: 50px;
+    border-top: 5px solid #5e33bf;
+    border-bottom: 5px solid #5e33bf;
+  }
+  .ziKSzAZaZuS7hitu2X8Z:after {
+    top: 10px;
+    left: -80px;
+    height: 0;
+    width: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-right: 30px solid #5e33bf;
+  }
+  
+  .quK2DZCe63wsbgp9iUm4:before {
+    bottom: 25px;
+    left: -50px;
+    width: 50px;
+    border-top: 5px solid #5e33bf;
+    border-bottom: 5px solid #5e33bf;
+  }
+  .quK2DZCe63wsbgp9iUm4:after {
+    bottom: 10px;
+    left: -80px;
+    height: 0;
+    width: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-right: 30px solid #5e33bf;
+  }
+  
+  .GrMWkdgGakDmpReMdXtx:before {
+    top: -50px;
+    left: 50%;
+    height: 50px;
+    margin-left: -5px;
+    border-left: 5px solid #5e33bf;
+    border-right: 5px solid #5e33bf;
+  }
+  .GrMWkdgGakDmpReMdXtx:after {
+    left: 50%;
+    top: -80px;
+    height: 0;
+    width: 0;
+    margin-left: -20px;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 30px solid #5e33bf;
+  }
+  
+  .YksVyuEMbXSg025JadDh:before {
+    left: 25px;
+    top: -50px;
+    height: 50px;
+    border-left: 5px solid #5e33bf;
+    border-right: 5px solid #5e33bf;
+  }
+  .YksVyuEMbXSg025JadDh:after {
+    left: 10px;
+    top: -80px;
+    height: 0;
+    width: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 30px solid #5e33bf;
+  }
+  
+  .CTXY9eKXSOcPsREchYI2:before {
+    right: 25px;
+    top: -50px;
+    height: 50px;
+    border-left: 5px solid #5e33bf;
+    border-right: 5px solid #5e33bf;
+  }
+  .CTXY9eKXSOcPsREchYI2:after {
+    right: 10px;
+    top: -80px;
+    height: 0;
+    width: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 30px solid #5e33bf;
+  }
+  
+  .mV5XjFYui13hlKYiF9fz:before {
+    bottom: -50px;
+    left: 50%;
+    height: 50px;
+    margin-left: -5px;
+    border-left: 5px solid #5e33bf;
+    border-right: 5px solid #5e33bf;
+  }
+  .mV5XjFYui13hlKYiF9fz:after {
+    left: 50%;
+    bottom: -80px;
+    height: 0;
+    width: 0;
+    margin-left: -20px;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 30px solid #5e33bf;
+  }
+  
+  .jlXUNrOMfrz8QPtWwi9D:before {
+    bottom: -50px;
+    left: 25px;
+    height: 50px;
+    border-left: 5px solid #5e33bf;
+    border-right: 5px solid #5e33bf;
+  }
+  .jlXUNrOMfrz8QPtWwi9D:after {
+    left: 10px;
+    bottom: -80px;
+    height: 0;
+    width: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 30px solid #5e33bf;
+  }
+  
+  .JeoJI1NdjwsQC_qBgQws:before {
+    bottom: -50px;
+    right: 25px;
+    height: 50px;
+    border-left: 5px solid #5e33bf;
+    border-right: 5px solid #5e33bf;
+  }
+  .JeoJI1NdjwsQC_qBgQws:after {
+    right: 10px;
+    bottom: -80px;
+    height: 0;
+    width: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 30px solid #5e33bf;
+  }
+  
+  .MU1OWZXYSl7cGLHsourz {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    padding-right: 85px;
+    font-size: 26px;
+    line-height: 1.25;
+  }
+  
+  .G7McxXXrgjal0gygY7go {
+    min-width: 30px;
+    height: 40px;
+    margin-right: 0.75rem;
+  }
+  .G7McxXXrgjal0gygY7go svg {
+    max-height: 40px;
+    height: auto;
+    width: auto;
+  }
+  
+  .mRKSYTEhLTxmKLYCNnX9 {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    min-height: 40px;
+  }
+  
+  .cA8Idbs6OA0BSmKw9Tam {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: reverse;
+    -ms-flex-direction: row-reverse;
+    flex-direction: row-reverse;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    margin: 0;
+    padding: 1rem;
+    outline: none;
+    background-color: transparent;
+    color: #fff;
+    font-weight: 400;
+    text-decoration: none;
+    border: 0;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  .cA8Idbs6OA0BSmKw9Tam svg {
+    width: 10px;
+    height: 10px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .cA8Idbs6OA0BSmKw9Tam svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #fff;
+  }
+  .cA8Idbs6OA0BSmKw9Tam svg circle.gZCekxKuewhQhlBZDuJQ,
+  .cA8Idbs6OA0BSmKw9Tam svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #696969;
+  }
+  .cA8Idbs6OA0BSmKw9Tam:hover,
+  .cA8Idbs6OA0BSmKw9Tam:focus,
+  .cA8Idbs6OA0BSmKw9Tam:focus-within,
+  .cA8Idbs6OA0BSmKw9Tam:active {
+    color: #dadada;
+    background-color: transparent;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+  }
+  .cA8Idbs6OA0BSmKw9Tam:hover svg,
+  .cA8Idbs6OA0BSmKw9Tam:focus svg,
+  .cA8Idbs6OA0BSmKw9Tam:focus-within svg,
+  .cA8Idbs6OA0BSmKw9Tam:active svg {
+    width: 10px;
+    height: 10px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .cA8Idbs6OA0BSmKw9Tam:hover svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .cA8Idbs6OA0BSmKw9Tam:focus svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .cA8Idbs6OA0BSmKw9Tam:focus-within svg path:not(.UEpjZcO6H4w0RvC9Kcye),
+  .cA8Idbs6OA0BSmKw9Tam:active svg path:not(.UEpjZcO6H4w0RvC9Kcye) {
+    -webkit-transition: fill 0.2s ease-out;
+    transition: fill 0.2s ease-out;
+    fill: #dadada;
+  }
+  .cA8Idbs6OA0BSmKw9Tam:hover svg circle.gZCekxKuewhQhlBZDuJQ,
+  .cA8Idbs6OA0BSmKw9Tam:hover svg path.gZCekxKuewhQhlBZDuJQ,
+  .cA8Idbs6OA0BSmKw9Tam:focus svg circle.gZCekxKuewhQhlBZDuJQ,
+  .cA8Idbs6OA0BSmKw9Tam:focus svg path.gZCekxKuewhQhlBZDuJQ,
+  .cA8Idbs6OA0BSmKw9Tam:focus-within svg circle.gZCekxKuewhQhlBZDuJQ,
+  .cA8Idbs6OA0BSmKw9Tam:focus-within svg path.gZCekxKuewhQhlBZDuJQ,
+  .cA8Idbs6OA0BSmKw9Tam:active svg circle.gZCekxKuewhQhlBZDuJQ,
+  .cA8Idbs6OA0BSmKw9Tam:active svg path.gZCekxKuewhQhlBZDuJQ {
+    fill: transparent;
+    stroke: #5e33bf;
+  }
+  
+  .TKXFYjyTT7BRVXk2l6uF {
+    margin: 15px 0;
+    line-height: 1.25;
+    background: #5e33bf;
+    color: #fff;
+  }
+  .TKXFYjyTT7BRVXk2l6uF:first-of-type,
+  .TKXFYjyTT7BRVXk2l6uF:first-child {
+    margin-top: 0;
+  }
+  .TKXFYjyTT7BRVXk2l6uF:last-child {
+    margin-bottom: 0;
+  }
+  
+  .NnI3UXnyndFcINeMIp0o {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  
+  .FV8g2jL10G1UB_eAf9BA {
+    text-align: right;
+  }
+  .FV8g2jL10G1UB_eAf9BA a{
+   color: white;
+   text-decoration: underline;
+  }
+  .FV8g2jL10G1UB_eAf9BA a:hover{
+    color: white;
+    text-decoration: none;
+   }
+  
+  .wwyWCr_3HEEc_JqAydbV {
+    text-align: center;
+  }
+  .z4zawF9GdEBCaptUBX5p {
+    cursor: pointer;
+  }
+  .JcejyBv9JYPL8TJLsJFI {
+    cursor: pointer;
+  }
+  .Mo7gxI5NC9YwGrb2VuBI {
+    position: absolute;
+    width: 273px;
+    bottom: 120px;
+    left: 155px;
+    padding: 15px;
+    border-radius: 2px;
+    background-color: rgba(48, 55, 61, 1);
+    z-index: 500000000;
+  }
+  
+  .h5vXAMG8g9yvOW1B6wro {
+    left: 15px;
+    bottom: 100px;
+  }
+  
+  .h5vXAMG8g9yvOW1B6wro::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: -15px;
+    left: 15px;
+    height: 0;
+    border-top: 15px solid #30373d;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+  }
+  
+  .IAiRh1I0k5egyOBwu5xu {
+    bottom: 111px;
+    left: 283px;
+    width: 18px;
+    height: 18px;
+    position: absolute;
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+    background-color: rgba(48, 55, 61, 1);
+  }
+  
+  .SH95mwXWE4rR88NI9kdw {
+    font-family: "Clarivate";
+    text-align: left;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  
+  /* Content visibility */
+  .JDTc_LYE4hywcP2UrMj1 {
+    display: none;
+    height: 100%;
+    -webkit-animation-duration: 500ms;
+    animation-duration: 500ms;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+  }
+  
+  .JDTc_LYE4hywcP2UrMj1.xt3prUvhYpXaDTATSaqi {
+    display: block;
+    -webkit-animation-name: cyDGHsYvrKbP8e_GTG2d;
+    animation-name: cyDGHsYvrKbP8e_GTG2d;
+  }
+  
+  @keyframes cyDGHsYvrKbP8e_GTG2d {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  #p23dTdp5Vjnb1kKXw0Pm {
+    color: #fff;
+  }
+  
+  #p23dTdp5Vjnb1kKXw0Pm:hover {
+    color: #dadada;
+    text-decoration: none;
+  }
+  </style></head>
+<body>
+<div id="root"><div id="scale-root"><div class="sv-curtain" aria-hidden="true"><div class="sv-curtain-col" style="--i: 0;"></div><div class="sv-curtain-col" style="--i: 1;"></div><div class="sv-curtain-col" style="--i: 2;"></div><div class="sv-curtain-col" style="--i: 3;"></div><div class="sv-curtain-col" style="--i: 4;"></div><div class="sv-curtain-col" style="--i: 5;"></div><div class="sv-curtain-col" style="--i: 6;"></div><div class="sv-curtain-col" style="--i: 7;"></div><div class="sv-curtain-label" style="--p: 100.00;"><span class="name">Pleurat Shala<span class="d">.</span></span></div></div><div class="site-root  "><nav class="sv-nav"><div class="sv-nav-in"><a class="sv-brand" aria-label="Pleurat Shala — home" href="/"><svg class="sv-brand-logo" viewBox="0 0 240 71" fill="currentColor" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="pleurat"><path d="M219.995 38.952V24.84H212.795V16.2H219.995V1.8H230.075V16.2H239.435V24.84H230.075V38.952C230.075 41.976 231.443 42.84 234.827 42.84H239.075V52.2H229.355C221.939 52.2 219.995 44.928 219.995 38.952Z"></path><path d="M199.88 48.6C197.288 51.552 193.616 53.352 188.792 53.352C178.208 53.352 170.648 44.712 170.648 33.984C170.648 23.256 178.208 15.12 188.792 15.12C193.544 15.12 197.216 16.776 199.808 19.584C201.32 21.168 201.536 24.12 202.184 26.208L203.912 25.632C203.264 23.616 201.968 21.096 201.968 18.936V16.2H212.048V52.2H201.968V49.248C201.968 47.088 203.264 44.496 203.84 42.48L202.184 41.904C201.536 43.992 201.32 46.944 199.88 48.6ZM180.728 33.984C180.728 39.384 184.472 43.992 189.512 43.992C194.552 43.992 198.368 39.384 198.44 33.984C198.44 28.512 195.344 24.48 189.512 24.48C184.472 24.48 180.728 28.512 180.728 33.984Z"></path><path d="M157.074 18.432C161.034 15.696 165.354 15.12 172.05 15.12V24.48C162.834 24.48 153.114 27.792 153.114 37.8V52.2H143.034V16.2H153.114V16.632C153.114 19.8 151.458 23.472 150.162 26.352L151.746 27.072C153.042 24.192 154.482 20.232 157.074 18.432Z"></path><path d="M128.536 50.112C125.728 52.848 123.064 53.28 118.024 53.28C110.752 53.28 103.768 49.032 103.768 40.896V16.2H113.848V34.488C113.848 41.976 117.304 44.496 122.128 44.496C127.384 44.496 130.768 41.4 130.768 34.488V16.2H140.848V52.2H130.768V50.976C130.84 48.888 132.208 46.512 132.928 44.568L131.272 43.92C130.552 45.864 130.048 48.672 128.536 50.112Z"></path><path d="M84.5061 53.352C69.2421 53.352 61.0341 44.712 61.0341 33.984C61.0341 23.256 69.9621 15.12 82.6341 15.12C95.7381 15.12 103.802 23.976 103.73 33.984C103.73 34.776 103.802 36.504 103.73 37.08H73.4181C73.4181 40.608 76.6581 44.928 83.4981 44.928C87.8901 44.928 90.6261 43.272 91.3461 41.904H102.938C101.858 45.648 96.3141 53.352 84.5061 53.352ZM73.4181 30.816H91.8501C91.8501 26.208 88.4661 22.824 82.9221 22.824C77.3061 22.824 73.4181 26.64 73.4181 30.816Z"></path><path d="M41.4349 43.488V0H51.5869V38.952C51.5869 41.976 52.9549 42.84 56.3389 42.84H60.5149V52.2H54.8269C46.3309 52.2 41.4349 48.888 41.4349 43.488Z"></path><path d="M10.08 49.392V70.2L0 70.272V16.272L10.08 16.2V18.792C10.08 20.952 8.784 23.472 8.064 25.488L9.792 26.064C10.44 24.048 10.728 21.024 12.24 19.512C14.832 16.704 18.576 15.048 23.328 15.048C34.128 15.048 41.688 23.4 41.4 34.128C41.04 44.352 33.624 53.28 23.4 53.28C18.576 53.28 14.904 51.336 12.312 48.6C10.8 47.088 10.44 44.136 9.72 42.12L7.992 42.696C8.712 44.712 10.08 47.232 10.08 49.392ZM21.744 24.408C15.696 24.408 12.24 28.44 12.24 33.912C12.24 39.384 15.696 43.92 21.744 43.92C27.792 43.92 31.32 39.384 31.32 33.912C31.32 28.44 27.792 24.408 21.744 24.408Z"></path></svg></a><div class="sv-nav-links"><a aria-current="page" href="/">Welcome</a><a href="/work">Work</a><a href="/ai">AI</a><a href="/about">Profile</a></div><button class="sv-lights" aria-pressed="false" aria-label="Switch to dark"><svg class="sv-dial-mk " viewBox="0 0 20 20" aria-hidden="true"><circle class="rim" cx="10" cy="10" r="6.6"></circle><path class="half" d="M10 3.4a6.6 6.6 0 0 0 0 13.2z"></path></svg></button><a class="sv-btn sv-btn--amber sv-nav-cta" href="/contact">Contact</a><button class="sv-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sv-nav-menu"><span></span><span></span><span></span></button></div><div class="sv-nav-sheet " id="sv-nav-menu" aria-hidden="true"><div class="sv-nav-sheet-in"><nav class="links"><span class="ln" style="--i: 0;"><span class="ix">01</span><a aria-current="page" href="/">Welcome</a></span><span class="ln" style="--i: 1;"><span class="ix">02</span><a href="/work">Work</a></span><span class="ln" style="--i: 2;"><span class="ix">03</span><a href="/ai">AI</a></span><span class="ln" style="--i: 3;"><span class="ix">04</span><a href="/about">Profile</a></span><span class="ln" style="--i: 4;"><span class="ix">05</span><a href="/contact">Contact</a></span></nav><div class="sv-nav-foot" style="--i: 6;"><a href="mailto:hello@pleurat.com">hello@pleurat.com</a><span>Pristina · CET</span></div></div></div></nav><header class="sv-hero" id="top"><div class="sv-wrap"><div class="sv-hero-grid"><h1 class="sv-lines is-in "><span class="sv-ln"><span><span>I design apps, websites,</span></span></span><span class="sv-ln"><span><span>and <span class="sv-dim">AI-powered systems</span></span></span></span></h1><div class="sv-rv is-in sv-hero-right"><p>10+ years designing the systems, brands and AI workflows behind products people actually use, serving millions of users every day.</p><div class="sv-hero-cta"><a class="sv-btn sv-btn--amber " href="/work">View selected work<svg class="sv-ar sv-ar--ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5 L18.5 5.5"></path><path d="M9.5 5.5 H18.5 V14.5"></path></svg></a><a class="sv-btn sv-btn--ghost " href="/about">About me<svg class="sv-ar sv-ar--ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 18.5 L18.5 5.5"></path><path d="M9.5 5.5 H18.5 V14.5"></path></svg></a></div></div></div><div class="sv-rv is-in sv-street sv-street--line " style="--wk: 0.84s;"><div class="sv-street-read" aria-live="polite"><span class="ix">01</span><span class="say"><span class="name">Hoopit AI</span><span class="role">Senior Product Designer</span></span><span class="ahead" aria-hidden="true">Next projects</span></div><div class="sv-street-view" role="img" aria-label="A walk past 10 teams: Hoopit AI, Santander UK, Sena, Toyota, Gjirafa, ThemeForest, Nacew, Valtech, Arnisa, AI Journey. Click and the walker says hi." style="aspect-ratio: 600 / 151;"><svg viewBox="0 0 600 151" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><radialGradient id="sv-lamp-glow"><stop offset="0" stop-color="#FFE3A6" stop-opacity=".95"></stop><stop offset=".4" stop-color="#F3B44A" stop-opacity=".42"></stop><stop offset="1" stop-color="#F3B44A" stop-opacity="0"></stop></radialGradient><linearGradient id="sv-lamp-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A" stop-opacity=".34"></stop><stop offset=".6" stop-color="#F3B44A" stop-opacity=".12"></stop><stop offset="1" stop-color="#F3B44A" stop-opacity="0"></stop></linearGradient></defs><g class="far" style="transform: translateX(-722.6px);"><g><circle class="sun-halo" cx="560" cy="40" r="30"></circle><circle class="sun" cx="560" cy="40" r="15"></circle></g><g><circle class="sun-halo" cx="3128" cy="40" r="30"></circle><circle class="sun" cx="3128" cy="40" r="15"></circle></g><rect x="-100" y="80" width="54" height="52"></rect><rect x="114" y="43" width="77" height="89"></rect><rect x="328" y="52" width="60" height="80"></rect><rect x="542" y="61" width="83" height="71"></rect><rect x="756" y="70" width="66" height="62"></rect><rect x="970" y="79" width="89" height="53"></rect><rect x="1184" y="42" width="72" height="90"></rect><rect x="1398" y="51" width="55" height="81"></rect><rect x="1612" y="60" width="78" height="72"></rect><rect x="1826" y="69" width="61" height="63"></rect><rect x="2040" y="78" width="84" height="54"></rect><rect x="2254" y="41" width="67" height="91"></rect><rect x="2468" y="80" width="54" height="52"></rect><rect x="2682" y="43" width="77" height="89"></rect><rect x="2896" y="52" width="60" height="80"></rect><rect x="3110" y="61" width="83" height="71"></rect><rect x="3324" y="70" width="66" height="62"></rect><rect x="3538" y="79" width="89" height="53"></rect><rect x="3752" y="42" width="72" height="90"></rect><rect x="3966" y="51" width="55" height="81"></rect><rect x="4180" y="60" width="78" height="72"></rect><rect x="4394" y="69" width="61" height="63"></rect><rect x="4608" y="78" width="84" height="54"></rect><rect x="4822" y="41" width="67" height="91"></rect><rect x="5036" y="80" width="54" height="52"></rect><rect x="5250" y="43" width="77" height="89"></rect><rect class="far2" x="8" y="83" width="55" height="49"></rect><rect class="far2" x="222" y="74" width="68" height="58"></rect><rect class="far2" x="436" y="73" width="57" height="59"></rect><rect class="far2" x="650" y="98" width="70" height="34"></rect><rect class="far2" x="864" y="89" width="47" height="43"></rect><rect class="far2" x="1078" y="88" width="72" height="44"></rect><rect class="far2" x="1292" y="79" width="49" height="53"></rect><rect class="far2" x="1506" y="78" width="74" height="54"></rect><rect class="far2" x="1720" y="69" width="51" height="63"></rect><rect class="far2" x="1934" y="102" width="40" height="30"></rect><rect class="far2" x="2148" y="93" width="53" height="39"></rect><rect class="far2" x="2362" y="84" width="66" height="48"></rect><rect class="far2" x="2576" y="83" width="55" height="49"></rect><rect class="far2" x="2790" y="74" width="68" height="58"></rect><rect class="far2" x="3004" y="73" width="57" height="59"></rect><rect class="far2" x="3218" y="98" width="70" height="34"></rect><rect class="far2" x="3432" y="89" width="47" height="43"></rect><rect class="far2" x="3646" y="88" width="72" height="44"></rect><rect class="far2" x="3860" y="79" width="49" height="53"></rect><rect class="far2" x="4074" y="78" width="74" height="54"></rect><rect class="far2" x="4288" y="69" width="51" height="63"></rect><rect class="far2" x="4502" y="102" width="40" height="30"></rect><rect class="far2" x="4716" y="93" width="53" height="39"></rect><rect class="far2" x="4930" y="84" width="66" height="48"></rect><rect class="far2" x="5144" y="83" width="55" height="49"></rect><rect class="far2" x="5358" y="74" width="68" height="58"></rect></g><g class="mid" style="transform: translateX(-2064.57px);"><g transform="translate(0 0)"><g class="balloon" transform="translate(1490 36)"><circle class="env" r="13"></circle><path class="env-band" d="M-13 1 a13 13 0 0 0 26 0 z"></path><path class="ln" d="M-5.5 12 l1.4 6 M5.5 12 l-1.4 6"></path><rect class="basket" x="-4.4" y="18" width="8.8" height="5.6" rx="1.4"></rect></g><g><g class="bl is-on"><rect class="roof rf0" x="74" y="32" width="72" height="4"></rect><g class="smoke"><path class="ln" d="M127 32 v-7"></path><circle cx="127" cy="21" r="2.6"></circle><circle cx="131" cy="16" r="1.8"></circle></g><rect class="face fc0" x="78" y="36" width="64" height="96" rx="1.5"></rect><rect class="side" x="133" y="36" width="9" height="96"></rect><rect class="shade" x="78" y="36" width="64" height="96" rx="1.5"></rect><rect class="win" x="88" y="50" width="15" height="9" rx="1"></rect><rect class="win" x="110" y="50" width="15" height="9" rx="1"></rect><rect class="win" x="88" y="67" width="15" height="9" rx="1"></rect><rect class="win" x="110" y="67" width="15" height="9" rx="1"></rect><rect class="win" x="88" y="84" width="15" height="9" rx="1"></rect><rect class="win" x="110" y="84" width="15" height="9" rx="1"></rect><rect class="win" x="88" y="101" width="15" height="9" rx="1"></rect><rect class="win" x="110" y="101" width="15" height="9" rx="1"></rect><path class="ln" d="M96 132 h28"></path><rect class="door" x="102" y="108" width="16" height="24" rx="1"></rect><path class="awn aw0" d="M97 104 h26 l-4 6 h-18 z"></path></g><g class="car"><path class="car-body cb0" d="M82 124 l3.5 -6 h13 l3.5 6 z"></path><rect class="car-body cb0" x="71" y="123" width="42" height="7.6" rx="3"></rect><path class="car-win" d="M84.8 122.6 l2.5 -4 h9 l2.5 4 z"></path><circle class="car-wheel" cx="80.5" cy="129.2" r="3.3"></circle><circle class="car-wheel" cx="104.5" cy="129.2" r="3.3"></circle><circle class="car-hub" cx="80.5" cy="129.2" r="1.1"></circle><circle class="car-hub" cx="104.5" cy="129.2" r="1.1"></circle></g><g class="prop"><path class="trunk" d="M34 132 V112"></path><path class="leaf g1" d="M34 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop lamp"><g class="lit"><path class="cone" d="M131 77 H141 L156 132 H116 z"></path><ellipse class="pool" cx="136" cy="132" rx="20" ry="3"></ellipse><circle class="halo" cx="136" cy="74" r="12"></circle></g><path class="ln" d="M124 132 V82 q0 -8 10 -8"></path><circle class="bulb" cx="136" cy="74" r="3.4"></circle></g><g class="prop"><path class="ln" d="M174 132 v-7 M198 132 v-7"></path><path class="ln" d="M170 125 h32 M170 120 h32"></path></g><g class="prop"><path class="ln" d="M220 132 V88"></path><rect class="tl-box" x="215.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="220" cy="75" r="2"></circle><circle class="tl-a" cx="220" cy="79.6" r="2"></circle><circle class="tl-g" cx="220" cy="84.2" r="2"></circle></g></g><g><g class="bl "><rect class="roof rf1" x="301" y="12" width="58" height="10"></rect><rect class="face fc1" x="289" y="22" width="82" height="110" rx="1.5"></rect><rect class="side" x="362" y="22" width="9" height="110"></rect><rect class="shade" x="289" y="22" width="82" height="110" rx="1.5"></rect><rect class="win" x="299" y="36" width="24" height="9" rx="1"></rect><rect class="win" x="330" y="36" width="24" height="9" rx="1"></rect><rect class="win" x="299" y="53" width="24" height="9" rx="1"></rect><rect class="win" x="330" y="53" width="24" height="9" rx="1"></rect><rect class="win" x="299" y="70" width="24" height="9" rx="1"></rect><rect class="win" x="330" y="70" width="24" height="9" rx="1"></rect><rect class="win" x="299" y="87" width="24" height="9" rx="1"></rect><rect class="win" x="330" y="87" width="24" height="9" rx="1"></rect><path class="ln" d="M316 132 h28"></path><rect class="door" x="322" y="108" width="16" height="24" rx="1"></rect><path class="awn aw1" d="M317 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc3" x="289" y="102" width="46" height="30"></rect><path class="roof rf3" d="M285 102 L312 88 L339 102 z"></path><rect class="win" x="296" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="316" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M254 132 V112"></path><path class="leaf g0" d="M254 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M336 132 v-10 M344 132 v-12 M352 132 v-10"></path></g><g class="prop"><path class="pot" d="M397 122 h18 l-2.5 10 h-13 z"></path><path class="ln" d="M406 122 v-8 M406 118 l-6 -5 M406 117 l6 -6"></path><circle class="fl f0" cx="399.5" cy="111.5" r="2"></circle><circle class="fl f1" cx="406" cy="112.5" r="2.2"></circle><circle class="fl f2" cx="412.5" cy="110" r="2"></circle></g><g class="prop"><circle class="ln" cx="432" cy="125.5" r="6.5"></circle><circle class="ln" cx="452" cy="125.5" r="6.5"></circle><path class="ln" d="M432 125.5 l6 -11 h8 l6 11 M438.5 114.5 h-5.5 M452 125.5 v-12 h-4.5"></path></g></g><g><g class="bl "><path class="roof rf2" d="M518 8 L550 -5 L582 8 z"></path><rect class="face fc2" x="522" y="8" width="56" height="124" rx="1.5"></rect><rect class="side" x="569" y="8" width="9" height="124"></rect><rect class="shade" x="522" y="8" width="56" height="124" rx="1.5"></rect><rect class="win" x="532" y="22" width="29" height="9" rx="1"></rect><rect class="win" x="532" y="39" width="29" height="9" rx="1"></rect><rect class="win" x="532" y="56" width="29" height="9" rx="1"></rect><rect class="win" x="532" y="73" width="29" height="9" rx="1"></rect><rect class="win" x="532" y="90" width="29" height="9" rx="1"></rect><path class="ln" d="M536 132 h28"></path><rect class="door" x="542" y="108" width="16" height="24" rx="1"></rect><path class="awn aw2" d="M537 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc0" x="509" y="102" width="46" height="30"></rect><path class="roof rf0" d="M505 102 L532 88 L559 102 z"></path><rect class="win" x="516" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="536" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M474 132 V112"></path><path class="leaf g0" d="M474 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="hyd" d="M560 132 v-8 q0 -4.5 4 -4.5 q4 0 4 4.5 v8 z"></path><path class="ln" d="M558 124.5 h12"></path></g><g class="prop"><path class="ln bin" d="M620 118 h12 l-1.5 14 h-9 z"></path><path class="ln" d="M618 118 h16"></path></g><g class="prop"><path class="ln" d="M660 132 V88"></path><rect class="tl-box" x="655.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="660" cy="75" r="2"></circle><circle class="tl-a" cx="660" cy="79.6" r="2"></circle><circle class="tl-g" cx="660" cy="84.2" r="2"></circle></g></g><g><g class="bl "><rect class="roof rf3" x="729" y="-10" width="82" height="4"></rect><g class="smoke"><path class="ln" d="M792 -10 v-7"></path><circle cx="792" cy="-21" r="2.6"></circle><circle cx="796" cy="-26" r="1.8"></circle></g><rect class="face fc3" x="733" y="-6" width="74" height="138" rx="1.5"></rect><rect class="side" x="798" y="-6" width="9" height="138"></rect><rect class="shade" x="733" y="-6" width="74" height="138" rx="1.5"></rect><rect class="win" x="743" y="8" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="8" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="25" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="25" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="42" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="42" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="59" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="59" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="76" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="76" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="93" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="93" width="20" height="9" rx="1"></rect><path class="ln" d="M756 132 h28"></path><rect class="door" x="762" y="108" width="16" height="24" rx="1"></rect><path class="awn aw0" d="M757 104 h26 l-4 6 h-18 z"></path></g><g class="car"><path class="car-body cb1" d="M742 124 l3.5 -6 h13 l3.5 6 z"></path><rect class="car-body cb1" x="731" y="123" width="42" height="7.6" rx="3"></rect><path class="car-win" d="M744.8 122.6 l2.5 -4 h9 l2.5 4 z"></path><circle class="car-wheel" cx="740.5" cy="129.2" r="3.3"></circle><circle class="car-wheel" cx="764.5" cy="129.2" r="3.3"></circle><circle class="car-hub" cx="740.5" cy="129.2" r="1.1"></circle><circle class="car-hub" cx="764.5" cy="129.2" r="1.1"></circle></g><g class="prop"><path class="trunk" d="M694 132 V112"></path><path class="leaf g1" d="M694 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M784 132 V94"></path><rect class="box" x="783" y="83" width="18" height="11" rx="1.5"></rect></g><g class="prop"><path class="ln" d="M834 132 v-7 M858 132 v-7"></path><path class="ln" d="M830 125 h32 M830 120 h32"></path></g><g class="prop"><circle class="ln" cx="872" cy="125.5" r="6.5"></circle><circle class="ln" cx="892" cy="125.5" r="6.5"></circle><path class="ln" d="M872 125.5 l6 -11 h8 l6 11 M878.5 114.5 h-5.5 M892 125.5 v-12 h-4.5"></path></g></g><g><g class="bl "><rect class="roof rf4" x="968" y="44" width="44" height="10"></rect><rect class="face fc4" x="956" y="54" width="68" height="78" rx="1.5"></rect><rect class="side" x="1015" y="54" width="9" height="78"></rect><rect class="shade" x="956" y="54" width="68" height="78" rx="1.5"></rect><rect class="win" x="966" y="68" width="17" height="9" rx="1"></rect><rect class="win" x="990" y="68" width="17" height="9" rx="1"></rect><rect class="win" x="966" y="85" width="17" height="9" rx="1"></rect><rect class="win" x="990" y="85" width="17" height="9" rx="1"></rect><rect class="win" x="966" y="102" width="17" height="9" rx="1"></rect><rect class="win" x="990" y="102" width="17" height="9" rx="1"></rect><path class="ln" d="M976 132 h28"></path><rect class="door" x="982" y="108" width="16" height="24" rx="1"></rect><path class="awn aw1" d="M977 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc4" x="949" y="102" width="46" height="30"></rect><path class="roof rf4" d="M945 102 L972 88 L999 102 z"></path><rect class="win" x="956" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="976" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M914 132 V112"></path><path class="leaf g1" d="M914 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop lamp"><g class="lit"><path class="cone" d="M1011 77 H1021 L1036 132 H996 z"></path><ellipse class="pool" cx="1016" cy="132" rx="20" ry="3"></ellipse><circle class="halo" cx="1016" cy="74" r="12"></circle></g><path class="ln" d="M1004 132 V82 q0 -8 10 -8"></path><circle class="bulb" cx="1016" cy="74" r="3.4"></circle></g><g class="prop"><path class="ln" d="M1054 132 v-7 M1078 132 v-7"></path><path class="ln" d="M1050 125 h32 M1050 120 h32"></path></g><g class="prop"><path class="ln" d="M1100 132 V88"></path><rect class="tl-box" x="1095.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="1100" cy="75" r="2"></circle><circle class="tl-a" cx="1100" cy="79.6" r="2"></circle><circle class="tl-g" cx="1100" cy="84.2" r="2"></circle></g></g><g><g class="bl "><path class="roof rf0" d="M1174 36 L1210 23 L1246 36 z"></path><rect class="face fc0" x="1178" y="36" width="64" height="96" rx="1.5"></rect><rect class="side" x="1233" y="36" width="9" height="96"></rect><rect class="shade" x="1178" y="36" width="64" height="96" rx="1.5"></rect><rect class="win" x="1188" y="50" width="15" height="9" rx="1"></rect><rect class="win" x="1210" y="50" width="15" height="9" rx="1"></rect><rect class="win" x="1188" y="67" width="15" height="9" rx="1"></rect><rect class="win" x="1210" y="67" width="15" height="9" rx="1"></rect><rect class="win" x="1188" y="84" width="15" height="9" rx="1"></rect><rect class="win" x="1210" y="84" width="15" height="9" rx="1"></rect><rect class="win" x="1188" y="101" width="15" height="9" rx="1"></rect><rect class="win" x="1210" y="101" width="15" height="9" rx="1"></rect><path class="ln" d="M1196 132 h28"></path><rect class="door" x="1202" y="108" width="16" height="24" rx="1"></rect><path class="awn aw2" d="M1197 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc1" x="1169" y="102" width="46" height="30"></rect><path class="roof rf1" d="M1165 102 L1192 88 L1219 102 z"></path><rect class="win" x="1176" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="1196" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M1134 132 V112"></path><path class="leaf g0" d="M1134 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M1216 132 v-10 M1224 132 v-12 M1232 132 v-10"></path></g><g class="prop"><path class="pot" d="M1277 122 h18 l-2.5 10 h-13 z"></path><path class="ln" d="M1286 122 v-8 M1286 118 l-6 -5 M1286 117 l6 -6"></path><circle class="fl f0" cx="1279.5" cy="111.5" r="2"></circle><circle class="fl f1" cx="1286" cy="112.5" r="2.2"></circle><circle class="fl f2" cx="1292.5" cy="110" r="2"></circle></g><g class="prop"><circle class="ln" cx="1312" cy="125.5" r="6.5"></circle><circle class="ln" cx="1332" cy="125.5" r="6.5"></circle><path class="ln" d="M1312 125.5 l6 -11 h8 l6 11 M1318.5 114.5 h-5.5 M1332 125.5 v-12 h-4.5"></path></g></g><g><g class="bl "><rect class="roof rf1" x="1385" y="18" width="90" height="4"></rect><g class="smoke"><path class="ln" d="M1456 18 v-7"></path><circle cx="1456" cy="7" r="2.6"></circle><circle cx="1460" cy="2" r="1.8"></circle></g><rect class="face fc1" x="1389" y="22" width="82" height="110" rx="1.5"></rect><rect class="side" x="1462" y="22" width="9" height="110"></rect><rect class="shade" x="1389" y="22" width="82" height="110" rx="1.5"></rect><rect class="win" x="1399" y="36" width="55" height="9" rx="1"></rect><rect class="win" x="1399" y="53" width="55" height="9" rx="1"></rect><rect class="win" x="1399" y="70" width="55" height="9" rx="1"></rect><rect class="win" x="1399" y="87" width="55" height="9" rx="1"></rect><path class="ln" d="M1416 132 h28"></path><rect class="door" x="1422" y="108" width="16" height="24" rx="1"></rect><path class="awn aw0" d="M1417 104 h26 l-4 6 h-18 z"></path></g><g class="car"><path class="car-body cb2" d="M1402 124 l3.5 -6 h13 l3.5 6 z"></path><rect class="car-body cb2" x="1391" y="123" width="42" height="7.6" rx="3"></rect><path class="car-win" d="M1404.8 122.6 l2.5 -4 h9 l2.5 4 z"></path><circle class="car-wheel" cx="1400.5" cy="129.2" r="3.3"></circle><circle class="car-wheel" cx="1424.5" cy="129.2" r="3.3"></circle><circle class="car-hub" cx="1400.5" cy="129.2" r="1.1"></circle><circle class="car-hub" cx="1424.5" cy="129.2" r="1.1"></circle></g><g class="prop"><path class="trunk" d="M1354 132 V112"></path><path class="leaf g0" d="M1354 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="hyd" d="M1440 132 v-8 q0 -4.5 4 -4.5 q4 0 4 4.5 v8 z"></path><path class="ln" d="M1438 124.5 h12"></path></g><g class="prop"><path class="ln bin" d="M1500 118 h12 l-1.5 14 h-9 z"></path><path class="ln" d="M1498 118 h16"></path></g><g class="prop"><path class="ln" d="M1540 132 V88"></path><rect class="tl-box" x="1535.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="1540" cy="75" r="2"></circle><circle class="tl-a" cx="1540" cy="79.6" r="2"></circle><circle class="tl-g" cx="1540" cy="84.2" r="2"></circle></g></g><g><g class="bl "><rect class="roof rf2" x="1634" y="-2" width="32" height="10"></rect><rect class="face fc2" x="1622" y="8" width="56" height="124" rx="1.5"></rect><rect class="side" x="1669" y="8" width="9" height="124"></rect><rect class="shade" x="1622" y="8" width="56" height="124" rx="1.5"></rect><rect class="win" x="1632" y="22" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="22" width="11" height="9" rx="1"></rect><rect class="win" x="1632" y="39" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="39" width="11" height="9" rx="1"></rect><rect class="win" x="1632" y="56" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="56" width="11" height="9" rx="1"></rect><rect class="win" x="1632" y="73" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="73" width="11" height="9" rx="1"></rect><rect class="win" x="1632" y="90" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="90" width="11" height="9" rx="1"></rect><path class="ln" d="M1636 132 h28"></path><rect class="door" x="1642" y="108" width="16" height="24" rx="1"></rect><path class="awn aw1" d="M1637 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc0" x="1609" y="102" width="46" height="30"></rect><path class="roof rf0" d="M1605 102 L1632 88 L1659 102 z"></path><rect class="win" x="1616" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="1636" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M1574 132 V112"></path><path class="leaf g1" d="M1574 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M1664 132 V94"></path><rect class="box" x="1663" y="83" width="18" height="11" rx="1.5"></rect></g><g class="prop"><path class="ln" d="M1714 132 v-7 M1738 132 v-7"></path><path class="ln" d="M1710 125 h32 M1710 120 h32"></path></g><g class="prop"><circle class="ln" cx="1752" cy="125.5" r="6.5"></circle><circle class="ln" cx="1772" cy="125.5" r="6.5"></circle><path class="ln" d="M1752 125.5 l6 -11 h8 l6 11 M1758.5 114.5 h-5.5 M1772 125.5 v-12 h-4.5"></path></g></g><g><g class="bl "><path class="roof rf3" d="M1829 -6 L1870 -19 L1911 -6 z"></path><rect class="face fc3" x="1833" y="-6" width="74" height="138" rx="1.5"></rect><rect class="side" x="1898" y="-6" width="9" height="138"></rect><rect class="shade" x="1833" y="-6" width="74" height="138" rx="1.5"></rect><rect class="win" x="1843" y="8" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="8" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="25" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="25" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="42" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="42" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="59" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="59" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="76" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="76" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="93" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="93" width="20" height="9" rx="1"></rect><path class="ln" d="M1856 132 h28"></path><rect class="door" x="1862" y="108" width="16" height="24" rx="1"></rect><path class="awn aw2" d="M1857 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc2" x="1829" y="102" width="46" height="30"></rect><path class="roof rf2" d="M1825 102 L1852 88 L1879 102 z"></path><rect class="win" x="1836" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="1856" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M1794 132 V112"></path><path class="leaf g1" d="M1794 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop lamp"><g class="lit"><path class="cone" d="M1891 77 H1901 L1916 132 H1876 z"></path><ellipse class="pool" cx="1896" cy="132" rx="20" ry="3"></ellipse><circle class="halo" cx="1896" cy="74" r="12"></circle></g><path class="ln" d="M1884 132 V82 q0 -8 10 -8"></path><circle class="bulb" cx="1896" cy="74" r="3.4"></circle></g><g class="prop"><path class="ln" d="M1934 132 v-7 M1958 132 v-7"></path><path class="ln" d="M1930 125 h32 M1930 120 h32"></path></g><g class="prop"><path class="ln" d="M1980 132 V88"></path><rect class="tl-box" x="1975.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="1980" cy="75" r="2"></circle><circle class="tl-a" cx="1980" cy="79.6" r="2"></circle><circle class="tl-g" cx="1980" cy="84.2" r="2"></circle></g></g><g><g class="bl "><rect class="roof rf4" x="2052" y="50" width="76" height="4"></rect><g class="smoke"><path class="ln" d="M2109 50 v-7"></path><circle cx="2109" cy="39" r="2.6"></circle><circle cx="2113" cy="34" r="1.8"></circle></g><rect class="face fc4" x="2056" y="54" width="68" height="78" rx="1.5"></rect><rect class="side" x="2115" y="54" width="9" height="78"></rect><rect class="shade" x="2056" y="54" width="68" height="78" rx="1.5"></rect><rect class="win" x="2066" y="68" width="17" height="9" rx="1"></rect><rect class="win" x="2090" y="68" width="17" height="9" rx="1"></rect><rect class="win" x="2066" y="85" width="17" height="9" rx="1"></rect><rect class="win" x="2090" y="85" width="17" height="9" rx="1"></rect><rect class="win" x="2066" y="102" width="17" height="9" rx="1"></rect><rect class="win" x="2090" y="102" width="17" height="9" rx="1"></rect><path class="ln" d="M2076 132 h28"></path><rect class="door" x="2082" y="108" width="16" height="24" rx="1"></rect><path class="awn aw0" d="M2077 104 h26 l-4 6 h-18 z"></path></g><g class="car"><path class="car-body cb0" d="M2062 124 l3.5 -6 h13 l3.5 6 z"></path><rect class="car-body cb0" x="2051" y="123" width="42" height="7.6" rx="3"></rect><path class="car-win" d="M2064.8 122.6 l2.5 -4 h9 l2.5 4 z"></path><circle class="car-wheel" cx="2060.5" cy="129.2" r="3.3"></circle><circle class="car-wheel" cx="2084.5" cy="129.2" r="3.3"></circle><circle class="car-hub" cx="2060.5" cy="129.2" r="1.1"></circle><circle class="car-hub" cx="2084.5" cy="129.2" r="1.1"></circle></g><g class="prop"><path class="trunk" d="M2014 132 V112"></path><path class="leaf g0" d="M2014 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M2096 132 v-10 M2104 132 v-12 M2112 132 v-10"></path></g><g class="prop"><path class="pot" d="M2157 122 h18 l-2.5 10 h-13 z"></path><path class="ln" d="M2166 122 v-8 M2166 118 l-6 -5 M2166 117 l6 -6"></path><circle class="fl f0" cx="2159.5" cy="111.5" r="2"></circle><circle class="fl f1" cx="2166" cy="112.5" r="2.2"></circle><circle class="fl f2" cx="2172.5" cy="110" r="2"></circle></g><g class="prop"><circle class="ln" cx="2192" cy="125.5" r="6.5"></circle><circle class="ln" cx="2212" cy="125.5" r="6.5"></circle><path class="ln" d="M2192 125.5 l6 -11 h8 l6 11 M2198.5 114.5 h-5.5 M2212 125.5 v-12 h-4.5"></path></g></g><ellipse class="cast" cx="110" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="330" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="550" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="770" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="990" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="1210" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="1430" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="1650" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="1870" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="2090" cy="133.5" rx="46" ry="3"></ellipse><path class="road" d="M0 132 H2200"></path></g><g transform="translate(2200 0)"><g class="balloon" transform="translate(1490 36)"><circle class="env" r="13"></circle><path class="env-band" d="M-13 1 a13 13 0 0 0 26 0 z"></path><path class="ln" d="M-5.5 12 l1.4 6 M5.5 12 l-1.4 6"></path><rect class="basket" x="-4.4" y="18" width="8.8" height="5.6" rx="1.4"></rect></g><g><g class="bl is-on"><rect class="roof rf0" x="74" y="32" width="72" height="4"></rect><g class="smoke"><path class="ln" d="M127 32 v-7"></path><circle cx="127" cy="21" r="2.6"></circle><circle cx="131" cy="16" r="1.8"></circle></g><rect class="face fc0" x="78" y="36" width="64" height="96" rx="1.5"></rect><rect class="side" x="133" y="36" width="9" height="96"></rect><rect class="shade" x="78" y="36" width="64" height="96" rx="1.5"></rect><rect class="win" x="88" y="50" width="15" height="9" rx="1"></rect><rect class="win" x="110" y="50" width="15" height="9" rx="1"></rect><rect class="win" x="88" y="67" width="15" height="9" rx="1"></rect><rect class="win" x="110" y="67" width="15" height="9" rx="1"></rect><rect class="win" x="88" y="84" width="15" height="9" rx="1"></rect><rect class="win" x="110" y="84" width="15" height="9" rx="1"></rect><rect class="win" x="88" y="101" width="15" height="9" rx="1"></rect><rect class="win" x="110" y="101" width="15" height="9" rx="1"></rect><path class="ln" d="M96 132 h28"></path><rect class="door" x="102" y="108" width="16" height="24" rx="1"></rect><path class="awn aw0" d="M97 104 h26 l-4 6 h-18 z"></path></g><g class="car"><path class="car-body cb0" d="M82 124 l3.5 -6 h13 l3.5 6 z"></path><rect class="car-body cb0" x="71" y="123" width="42" height="7.6" rx="3"></rect><path class="car-win" d="M84.8 122.6 l2.5 -4 h9 l2.5 4 z"></path><circle class="car-wheel" cx="80.5" cy="129.2" r="3.3"></circle><circle class="car-wheel" cx="104.5" cy="129.2" r="3.3"></circle><circle class="car-hub" cx="80.5" cy="129.2" r="1.1"></circle><circle class="car-hub" cx="104.5" cy="129.2" r="1.1"></circle></g><g class="prop"><path class="trunk" d="M34 132 V112"></path><path class="leaf g1" d="M34 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop lamp"><g class="lit"><path class="cone" d="M131 77 H141 L156 132 H116 z"></path><ellipse class="pool" cx="136" cy="132" rx="20" ry="3"></ellipse><circle class="halo" cx="136" cy="74" r="12"></circle></g><path class="ln" d="M124 132 V82 q0 -8 10 -8"></path><circle class="bulb" cx="136" cy="74" r="3.4"></circle></g><g class="prop"><path class="ln" d="M174 132 v-7 M198 132 v-7"></path><path class="ln" d="M170 125 h32 M170 120 h32"></path></g><g class="prop"><path class="ln" d="M220 132 V88"></path><rect class="tl-box" x="215.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="220" cy="75" r="2"></circle><circle class="tl-a" cx="220" cy="79.6" r="2"></circle><circle class="tl-g" cx="220" cy="84.2" r="2"></circle></g></g><g><g class="bl "><rect class="roof rf1" x="301" y="12" width="58" height="10"></rect><rect class="face fc1" x="289" y="22" width="82" height="110" rx="1.5"></rect><rect class="side" x="362" y="22" width="9" height="110"></rect><rect class="shade" x="289" y="22" width="82" height="110" rx="1.5"></rect><rect class="win" x="299" y="36" width="24" height="9" rx="1"></rect><rect class="win" x="330" y="36" width="24" height="9" rx="1"></rect><rect class="win" x="299" y="53" width="24" height="9" rx="1"></rect><rect class="win" x="330" y="53" width="24" height="9" rx="1"></rect><rect class="win" x="299" y="70" width="24" height="9" rx="1"></rect><rect class="win" x="330" y="70" width="24" height="9" rx="1"></rect><rect class="win" x="299" y="87" width="24" height="9" rx="1"></rect><rect class="win" x="330" y="87" width="24" height="9" rx="1"></rect><path class="ln" d="M316 132 h28"></path><rect class="door" x="322" y="108" width="16" height="24" rx="1"></rect><path class="awn aw1" d="M317 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc3" x="289" y="102" width="46" height="30"></rect><path class="roof rf3" d="M285 102 L312 88 L339 102 z"></path><rect class="win" x="296" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="316" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M254 132 V112"></path><path class="leaf g0" d="M254 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M336 132 v-10 M344 132 v-12 M352 132 v-10"></path></g><g class="prop"><path class="pot" d="M397 122 h18 l-2.5 10 h-13 z"></path><path class="ln" d="M406 122 v-8 M406 118 l-6 -5 M406 117 l6 -6"></path><circle class="fl f0" cx="399.5" cy="111.5" r="2"></circle><circle class="fl f1" cx="406" cy="112.5" r="2.2"></circle><circle class="fl f2" cx="412.5" cy="110" r="2"></circle></g><g class="prop"><circle class="ln" cx="432" cy="125.5" r="6.5"></circle><circle class="ln" cx="452" cy="125.5" r="6.5"></circle><path class="ln" d="M432 125.5 l6 -11 h8 l6 11 M438.5 114.5 h-5.5 M452 125.5 v-12 h-4.5"></path></g></g><g><g class="bl "><path class="roof rf2" d="M518 8 L550 -5 L582 8 z"></path><rect class="face fc2" x="522" y="8" width="56" height="124" rx="1.5"></rect><rect class="side" x="569" y="8" width="9" height="124"></rect><rect class="shade" x="522" y="8" width="56" height="124" rx="1.5"></rect><rect class="win" x="532" y="22" width="29" height="9" rx="1"></rect><rect class="win" x="532" y="39" width="29" height="9" rx="1"></rect><rect class="win" x="532" y="56" width="29" height="9" rx="1"></rect><rect class="win" x="532" y="73" width="29" height="9" rx="1"></rect><rect class="win" x="532" y="90" width="29" height="9" rx="1"></rect><path class="ln" d="M536 132 h28"></path><rect class="door" x="542" y="108" width="16" height="24" rx="1"></rect><path class="awn aw2" d="M537 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc0" x="509" y="102" width="46" height="30"></rect><path class="roof rf0" d="M505 102 L532 88 L559 102 z"></path><rect class="win" x="516" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="536" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M474 132 V112"></path><path class="leaf g0" d="M474 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="hyd" d="M560 132 v-8 q0 -4.5 4 -4.5 q4 0 4 4.5 v8 z"></path><path class="ln" d="M558 124.5 h12"></path></g><g class="prop"><path class="ln bin" d="M620 118 h12 l-1.5 14 h-9 z"></path><path class="ln" d="M618 118 h16"></path></g><g class="prop"><path class="ln" d="M660 132 V88"></path><rect class="tl-box" x="655.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="660" cy="75" r="2"></circle><circle class="tl-a" cx="660" cy="79.6" r="2"></circle><circle class="tl-g" cx="660" cy="84.2" r="2"></circle></g></g><g><g class="bl "><rect class="roof rf3" x="729" y="-10" width="82" height="4"></rect><g class="smoke"><path class="ln" d="M792 -10 v-7"></path><circle cx="792" cy="-21" r="2.6"></circle><circle cx="796" cy="-26" r="1.8"></circle></g><rect class="face fc3" x="733" y="-6" width="74" height="138" rx="1.5"></rect><rect class="side" x="798" y="-6" width="9" height="138"></rect><rect class="shade" x="733" y="-6" width="74" height="138" rx="1.5"></rect><rect class="win" x="743" y="8" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="8" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="25" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="25" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="42" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="42" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="59" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="59" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="76" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="76" width="20" height="9" rx="1"></rect><rect class="win" x="743" y="93" width="20" height="9" rx="1"></rect><rect class="win" x="770" y="93" width="20" height="9" rx="1"></rect><path class="ln" d="M756 132 h28"></path><rect class="door" x="762" y="108" width="16" height="24" rx="1"></rect><path class="awn aw0" d="M757 104 h26 l-4 6 h-18 z"></path></g><g class="car"><path class="car-body cb1" d="M742 124 l3.5 -6 h13 l3.5 6 z"></path><rect class="car-body cb1" x="731" y="123" width="42" height="7.6" rx="3"></rect><path class="car-win" d="M744.8 122.6 l2.5 -4 h9 l2.5 4 z"></path><circle class="car-wheel" cx="740.5" cy="129.2" r="3.3"></circle><circle class="car-wheel" cx="764.5" cy="129.2" r="3.3"></circle><circle class="car-hub" cx="740.5" cy="129.2" r="1.1"></circle><circle class="car-hub" cx="764.5" cy="129.2" r="1.1"></circle></g><g class="prop"><path class="trunk" d="M694 132 V112"></path><path class="leaf g1" d="M694 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M784 132 V94"></path><rect class="box" x="783" y="83" width="18" height="11" rx="1.5"></rect></g><g class="prop"><path class="ln" d="M834 132 v-7 M858 132 v-7"></path><path class="ln" d="M830 125 h32 M830 120 h32"></path></g><g class="prop"><circle class="ln" cx="872" cy="125.5" r="6.5"></circle><circle class="ln" cx="892" cy="125.5" r="6.5"></circle><path class="ln" d="M872 125.5 l6 -11 h8 l6 11 M878.5 114.5 h-5.5 M892 125.5 v-12 h-4.5"></path></g></g><g><g class="bl "><rect class="roof rf4" x="968" y="44" width="44" height="10"></rect><rect class="face fc4" x="956" y="54" width="68" height="78" rx="1.5"></rect><rect class="side" x="1015" y="54" width="9" height="78"></rect><rect class="shade" x="956" y="54" width="68" height="78" rx="1.5"></rect><rect class="win" x="966" y="68" width="17" height="9" rx="1"></rect><rect class="win" x="990" y="68" width="17" height="9" rx="1"></rect><rect class="win" x="966" y="85" width="17" height="9" rx="1"></rect><rect class="win" x="990" y="85" width="17" height="9" rx="1"></rect><rect class="win" x="966" y="102" width="17" height="9" rx="1"></rect><rect class="win" x="990" y="102" width="17" height="9" rx="1"></rect><path class="ln" d="M976 132 h28"></path><rect class="door" x="982" y="108" width="16" height="24" rx="1"></rect><path class="awn aw1" d="M977 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc4" x="949" y="102" width="46" height="30"></rect><path class="roof rf4" d="M945 102 L972 88 L999 102 z"></path><rect class="win" x="956" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="976" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M914 132 V112"></path><path class="leaf g1" d="M914 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop lamp"><g class="lit"><path class="cone" d="M1011 77 H1021 L1036 132 H996 z"></path><ellipse class="pool" cx="1016" cy="132" rx="20" ry="3"></ellipse><circle class="halo" cx="1016" cy="74" r="12"></circle></g><path class="ln" d="M1004 132 V82 q0 -8 10 -8"></path><circle class="bulb" cx="1016" cy="74" r="3.4"></circle></g><g class="prop"><path class="ln" d="M1054 132 v-7 M1078 132 v-7"></path><path class="ln" d="M1050 125 h32 M1050 120 h32"></path></g><g class="prop"><path class="ln" d="M1100 132 V88"></path><rect class="tl-box" x="1095.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="1100" cy="75" r="2"></circle><circle class="tl-a" cx="1100" cy="79.6" r="2"></circle><circle class="tl-g" cx="1100" cy="84.2" r="2"></circle></g></g><g><g class="bl "><path class="roof rf0" d="M1174 36 L1210 23 L1246 36 z"></path><rect class="face fc0" x="1178" y="36" width="64" height="96" rx="1.5"></rect><rect class="side" x="1233" y="36" width="9" height="96"></rect><rect class="shade" x="1178" y="36" width="64" height="96" rx="1.5"></rect><rect class="win" x="1188" y="50" width="15" height="9" rx="1"></rect><rect class="win" x="1210" y="50" width="15" height="9" rx="1"></rect><rect class="win" x="1188" y="67" width="15" height="9" rx="1"></rect><rect class="win" x="1210" y="67" width="15" height="9" rx="1"></rect><rect class="win" x="1188" y="84" width="15" height="9" rx="1"></rect><rect class="win" x="1210" y="84" width="15" height="9" rx="1"></rect><rect class="win" x="1188" y="101" width="15" height="9" rx="1"></rect><rect class="win" x="1210" y="101" width="15" height="9" rx="1"></rect><path class="ln" d="M1196 132 h28"></path><rect class="door" x="1202" y="108" width="16" height="24" rx="1"></rect><path class="awn aw2" d="M1197 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc1" x="1169" y="102" width="46" height="30"></rect><path class="roof rf1" d="M1165 102 L1192 88 L1219 102 z"></path><rect class="win" x="1176" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="1196" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M1134 132 V112"></path><path class="leaf g0" d="M1134 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M1216 132 v-10 M1224 132 v-12 M1232 132 v-10"></path></g><g class="prop"><path class="pot" d="M1277 122 h18 l-2.5 10 h-13 z"></path><path class="ln" d="M1286 122 v-8 M1286 118 l-6 -5 M1286 117 l6 -6"></path><circle class="fl f0" cx="1279.5" cy="111.5" r="2"></circle><circle class="fl f1" cx="1286" cy="112.5" r="2.2"></circle><circle class="fl f2" cx="1292.5" cy="110" r="2"></circle></g><g class="prop"><circle class="ln" cx="1312" cy="125.5" r="6.5"></circle><circle class="ln" cx="1332" cy="125.5" r="6.5"></circle><path class="ln" d="M1312 125.5 l6 -11 h8 l6 11 M1318.5 114.5 h-5.5 M1332 125.5 v-12 h-4.5"></path></g></g><g><g class="bl "><rect class="roof rf1" x="1385" y="18" width="90" height="4"></rect><g class="smoke"><path class="ln" d="M1456 18 v-7"></path><circle cx="1456" cy="7" r="2.6"></circle><circle cx="1460" cy="2" r="1.8"></circle></g><rect class="face fc1" x="1389" y="22" width="82" height="110" rx="1.5"></rect><rect class="side" x="1462" y="22" width="9" height="110"></rect><rect class="shade" x="1389" y="22" width="82" height="110" rx="1.5"></rect><rect class="win" x="1399" y="36" width="55" height="9" rx="1"></rect><rect class="win" x="1399" y="53" width="55" height="9" rx="1"></rect><rect class="win" x="1399" y="70" width="55" height="9" rx="1"></rect><rect class="win" x="1399" y="87" width="55" height="9" rx="1"></rect><path class="ln" d="M1416 132 h28"></path><rect class="door" x="1422" y="108" width="16" height="24" rx="1"></rect><path class="awn aw0" d="M1417 104 h26 l-4 6 h-18 z"></path></g><g class="car"><path class="car-body cb2" d="M1402 124 l3.5 -6 h13 l3.5 6 z"></path><rect class="car-body cb2" x="1391" y="123" width="42" height="7.6" rx="3"></rect><path class="car-win" d="M1404.8 122.6 l2.5 -4 h9 l2.5 4 z"></path><circle class="car-wheel" cx="1400.5" cy="129.2" r="3.3"></circle><circle class="car-wheel" cx="1424.5" cy="129.2" r="3.3"></circle><circle class="car-hub" cx="1400.5" cy="129.2" r="1.1"></circle><circle class="car-hub" cx="1424.5" cy="129.2" r="1.1"></circle></g><g class="prop"><path class="trunk" d="M1354 132 V112"></path><path class="leaf g0" d="M1354 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="hyd" d="M1440 132 v-8 q0 -4.5 4 -4.5 q4 0 4 4.5 v8 z"></path><path class="ln" d="M1438 124.5 h12"></path></g><g class="prop"><path class="ln bin" d="M1500 118 h12 l-1.5 14 h-9 z"></path><path class="ln" d="M1498 118 h16"></path></g><g class="prop"><path class="ln" d="M1540 132 V88"></path><rect class="tl-box" x="1535.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="1540" cy="75" r="2"></circle><circle class="tl-a" cx="1540" cy="79.6" r="2"></circle><circle class="tl-g" cx="1540" cy="84.2" r="2"></circle></g></g><g><g class="bl "><rect class="roof rf2" x="1634" y="-2" width="32" height="10"></rect><rect class="face fc2" x="1622" y="8" width="56" height="124" rx="1.5"></rect><rect class="side" x="1669" y="8" width="9" height="124"></rect><rect class="shade" x="1622" y="8" width="56" height="124" rx="1.5"></rect><rect class="win" x="1632" y="22" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="22" width="11" height="9" rx="1"></rect><rect class="win" x="1632" y="39" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="39" width="11" height="9" rx="1"></rect><rect class="win" x="1632" y="56" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="56" width="11" height="9" rx="1"></rect><rect class="win" x="1632" y="73" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="73" width="11" height="9" rx="1"></rect><rect class="win" x="1632" y="90" width="11" height="9" rx="1"></rect><rect class="win" x="1650" y="90" width="11" height="9" rx="1"></rect><path class="ln" d="M1636 132 h28"></path><rect class="door" x="1642" y="108" width="16" height="24" rx="1"></rect><path class="awn aw1" d="M1637 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc0" x="1609" y="102" width="46" height="30"></rect><path class="roof rf0" d="M1605 102 L1632 88 L1659 102 z"></path><rect class="win" x="1616" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="1636" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M1574 132 V112"></path><path class="leaf g1" d="M1574 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M1664 132 V94"></path><rect class="box" x="1663" y="83" width="18" height="11" rx="1.5"></rect></g><g class="prop"><path class="ln" d="M1714 132 v-7 M1738 132 v-7"></path><path class="ln" d="M1710 125 h32 M1710 120 h32"></path></g><g class="prop"><circle class="ln" cx="1752" cy="125.5" r="6.5"></circle><circle class="ln" cx="1772" cy="125.5" r="6.5"></circle><path class="ln" d="M1752 125.5 l6 -11 h8 l6 11 M1758.5 114.5 h-5.5 M1772 125.5 v-12 h-4.5"></path></g></g><g><g class="bl "><path class="roof rf3" d="M1829 -6 L1870 -19 L1911 -6 z"></path><rect class="face fc3" x="1833" y="-6" width="74" height="138" rx="1.5"></rect><rect class="side" x="1898" y="-6" width="9" height="138"></rect><rect class="shade" x="1833" y="-6" width="74" height="138" rx="1.5"></rect><rect class="win" x="1843" y="8" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="8" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="25" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="25" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="42" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="42" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="59" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="59" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="76" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="76" width="20" height="9" rx="1"></rect><rect class="win" x="1843" y="93" width="20" height="9" rx="1"></rect><rect class="win" x="1870" y="93" width="20" height="9" rx="1"></rect><path class="ln" d="M1856 132 h28"></path><rect class="door" x="1862" y="108" width="16" height="24" rx="1"></rect><path class="awn aw2" d="M1857 104 h26 l-4 6 h-18 z"></path></g><g class="home"><rect class="face fc2" x="1829" y="102" width="46" height="30"></rect><path class="roof rf2" d="M1825 102 L1852 88 L1879 102 z"></path><rect class="win" x="1836" y="110" width="12" height="9" rx="1"></rect><rect class="door" x="1856" y="114" width="11" height="18" rx="1"></rect></g><g class="prop"><path class="trunk" d="M1794 132 V112"></path><path class="leaf g1" d="M1794 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop lamp"><g class="lit"><path class="cone" d="M1891 77 H1901 L1916 132 H1876 z"></path><ellipse class="pool" cx="1896" cy="132" rx="20" ry="3"></ellipse><circle class="halo" cx="1896" cy="74" r="12"></circle></g><path class="ln" d="M1884 132 V82 q0 -8 10 -8"></path><circle class="bulb" cx="1896" cy="74" r="3.4"></circle></g><g class="prop"><path class="ln" d="M1934 132 v-7 M1958 132 v-7"></path><path class="ln" d="M1930 125 h32 M1930 120 h32"></path></g><g class="prop"><path class="ln" d="M1980 132 V88"></path><rect class="tl-box" x="1975.5" y="70" width="9" height="19" rx="2.5"></rect><circle class="tl-r" cx="1980" cy="75" r="2"></circle><circle class="tl-a" cx="1980" cy="79.6" r="2"></circle><circle class="tl-g" cx="1980" cy="84.2" r="2"></circle></g></g><g><g class="bl "><rect class="roof rf4" x="2052" y="50" width="76" height="4"></rect><g class="smoke"><path class="ln" d="M2109 50 v-7"></path><circle cx="2109" cy="39" r="2.6"></circle><circle cx="2113" cy="34" r="1.8"></circle></g><rect class="face fc4" x="2056" y="54" width="68" height="78" rx="1.5"></rect><rect class="side" x="2115" y="54" width="9" height="78"></rect><rect class="shade" x="2056" y="54" width="68" height="78" rx="1.5"></rect><rect class="win" x="2066" y="68" width="17" height="9" rx="1"></rect><rect class="win" x="2090" y="68" width="17" height="9" rx="1"></rect><rect class="win" x="2066" y="85" width="17" height="9" rx="1"></rect><rect class="win" x="2090" y="85" width="17" height="9" rx="1"></rect><rect class="win" x="2066" y="102" width="17" height="9" rx="1"></rect><rect class="win" x="2090" y="102" width="17" height="9" rx="1"></rect><path class="ln" d="M2076 132 h28"></path><rect class="door" x="2082" y="108" width="16" height="24" rx="1"></rect><path class="awn aw0" d="M2077 104 h26 l-4 6 h-18 z"></path></g><g class="car"><path class="car-body cb0" d="M2062 124 l3.5 -6 h13 l3.5 6 z"></path><rect class="car-body cb0" x="2051" y="123" width="42" height="7.6" rx="3"></rect><path class="car-win" d="M2064.8 122.6 l2.5 -4 h9 l2.5 4 z"></path><circle class="car-wheel" cx="2060.5" cy="129.2" r="3.3"></circle><circle class="car-wheel" cx="2084.5" cy="129.2" r="3.3"></circle><circle class="car-hub" cx="2060.5" cy="129.2" r="1.1"></circle><circle class="car-hub" cx="2084.5" cy="129.2" r="1.1"></circle></g><g class="prop"><path class="trunk" d="M2014 132 V112"></path><path class="leaf g0" d="M2014 86 q15 7 11.5 19 q-3.5 11 -11.5 11 q-8 0 -11.5 -11 q-3.5 -12 11.5 -19 z"></path></g><g class="prop"><path class="ln" d="M2096 132 v-10 M2104 132 v-12 M2112 132 v-10"></path></g><g class="prop"><path class="pot" d="M2157 122 h18 l-2.5 10 h-13 z"></path><path class="ln" d="M2166 122 v-8 M2166 118 l-6 -5 M2166 117 l6 -6"></path><circle class="fl f0" cx="2159.5" cy="111.5" r="2"></circle><circle class="fl f1" cx="2166" cy="112.5" r="2.2"></circle><circle class="fl f2" cx="2172.5" cy="110" r="2"></circle></g><g class="prop"><circle class="ln" cx="2192" cy="125.5" r="6.5"></circle><circle class="ln" cx="2212" cy="125.5" r="6.5"></circle><path class="ln" d="M2192 125.5 l6 -11 h8 l6 11 M2198.5 114.5 h-5.5 M2212 125.5 v-12 h-4.5"></path></g></g><ellipse class="cast" cx="110" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="330" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="550" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="770" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="990" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="1210" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="1430" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="1650" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="1870" cy="133.5" rx="46" ry="3"></ellipse><ellipse class="cast" cx="2090" cy="133.5" rx="46" ry="3"></ellipse><path class="road" d="M0 132 H2200"></path></g></g><g class="walker" transform="translate(190 136) scale(1.31)"><ellipse class="shadow" cx="2" cy="1.4" rx="14" ry="2.5"></ellipse><g class="jump"><g class="bob"><g class="leg leg-b far" transform="translate(0 -32.5)"><g class="thigh"><path class="trews" d="M-4 0 L-3.2 14.7 Q0 18.38 3.2 14.7 L4 0 Q0 -4.6 -4 0 Z"></path><g transform="translate(0 14.7)"><circle class="trews joint" cx="0" cy="0" r="3.2"></circle><g class="knee"><ellipse class="skin" cx="0" cy="12.6" rx="1.3" ry="2.1"></ellipse><path class="trews" d="M-3.1 0 L-2.4 10.6 Q0 13.36 2.4 10.6 L3.1 0 Q0 -3.565 -3.1 0 Z"></path><g transform="translate(0 13.4)"><g class="foot"><path class="shoe" d="M8.6 2C8.5 2.2 8.4 2.3 8.3 2.3C8.2 2.4 8.1 2.5 8 2.6C7.5 2.9 7 3.1 6.4 3.2C6.1 3.2 5.9 3.2 5.6 3.2C4.7 3.3 3.8 3.2 2.9 3.4C2.9 3.4 2.9 3.5 2.9 3.6C2.5 3.8 2.1 3.9 1.7 4.1C1.5 4.1 1.3 4.2 1.1 4.2C0.9 4.3 0.7 4.3 0.5 4.4C0.4 4.4 0.4 4.4 0.3 4.4C0.2 4.3 0.2 4.3 0.1 4.2C0.1 4.1 0.1 4.1 0 4C0 3.9 0 3.8 -0.1 3.7C-0.1 3.7 -0.1 3.6 -0.1 3.6C-0.1 3.5 -0.1 3.5 -0.1 3.5C-0.3 2.9 -0.5 2.3 -0.7 1.7C-0.7 1.6 -0.8 1.4 -0.8 1.2C-0.8 1.2 -0.8 1.1 -0.8 1.1C-0.5 1.2 -0.3 1.2 0 1.3C0.6 1.3 1.2 1.3 1.7 1.3C1.6 1 1.5 0.8 1.6 0.5C1.6 0.5 1.6 0.5 1.6 0.4C1.6 0.4 1.6 0.4 1.7 0.4C1.7 0.3 1.7 0.3 1.8 0.2C1.9 0.2 2.1 0.2 2.2 0.2C2.4 0.2 2.5 0.3 2.7 0.3L3.2 0.5C3.8 0.7 4.4 0.9 5 1.1C5.5 1.1 6.1 1.1 6.6 1.2C6.9 1.2 7.3 1.2 7.6 1.2C7.8 1.2 7.9 1.2 8.1 1.2C8.2 1.2 8.3 1.2 8.4 1.3C8.5 1.3 8.5 1.4 8.5 1.4C8.5 1.4 8.5 1.5 8.5 1.5C8.6 1.5 8.6 1.6 8.6 1.6C8.6 1.8 8.6 1.9 8.6 2Z"></path><path class="shoe-d" d="M8.5 1.4C8.4 1.5 8.3 1.5 8.2 1.6C7.9 1.8 7.6 1.9 7.3 2C6.7 2.3 6 2.5 5.3 2.6C5 2.6 4.6 2.7 4.3 2.7C4.2 2.7 4.2 2.7 4.1 2.7C4.1 2.4 4.1 2.1 4.1 1.8C4.1 1.7 4.1 1.5 4.1 1.4C4 1.3 4 1.2 3.9 1.1C3.7 1 3.4 0.9 3.2 0.8C2.9 0.7 2.7 0.6 2.4 0.6C2.2 0.5 1.9 0.4 1.7 0.4C1.6 0.4 1.6 0.4 1.6 0.4C2.1 0.6 2.6 0.7 3 0.8C3.3 0.9 3.5 1 3.7 1.1C3.8 1.2 3.9 1.2 4 1.4C4 1.5 4 1.6 4 1.7C4 2 4 2.3 4 2.7C3.7 2.7 3.5 2.7 3.2 2.7C2.8 2.7 2.5 2.7 2.1 2.8C1.8 2.8 1.5 2.9 1.2 3C0.8 3.2 0.3 3.4 -0.1 3.5C-0.1 3.5 -0.1 3.5 -0.1 3.6C0.3 3.5 0.6 3.3 1 3.2C1.3 3.1 1.6 3 1.9 2.9C2.3 2.8 2.6 2.8 3 2.7C3.3 2.7 3.7 2.7 4.1 2.7C4.4 2.7 4.8 2.7 5.1 2.7C5.8 2.6 6.5 2.4 7.1 2.2C7.5 2 7.8 1.9 8.1 1.8C8.2 1.7 8.4 1.6 8.5 1.5C8.5 1.5 8.5 1.4 8.5 1.4Z"></path><path class="sneak" d="M-0.6 2.1 C-0.1 2.7 0.4 3 1.1 3 C1.8 2.95 2.4 2.55 3.2 2.4 C4.4 2.15 5.4 2.2 6.5 2 C7.4 1.8 8 1.5 8.5 1.2 C8.6 1.5 8.6 1.8 8.6 2 C8.5 2.2 8.4 2.3 8.3 2.3 C8.2 2.4 8.1 2.5 8 2.6 C7.5 2.9 7 3.1 6.4 3.2 C5.5 3.25 4.6 3.25 3.7 3.35 C2.8 3.5 2.1 3.9 1.7 4.1 C1.3 4.2 0.7 4.35 0.3 4.4 C0.15 4.25 0.05 4.1 -0.05 3.75 C-0.25 3.2 -0.5 2.6 -0.6 2.1 Z"></path></g></g></g></g></g></g><g class="leg leg-a " transform="translate(1.3 -32.5)"><g class="thigh"><path class="trews" d="M-4 0 L-3.2 14.7 Q0 18.38 3.2 14.7 L4 0 Q0 -4.6 -4 0 Z"></path><g transform="translate(0 14.7)"><circle class="trews joint" cx="0" cy="0" r="3.2"></circle><g class="knee"><ellipse class="skin" cx="0" cy="12.6" rx="1.3" ry="2.1"></ellipse><path class="trews" d="M-3.1 0 L-2.4 10.6 Q0 13.36 2.4 10.6 L3.1 0 Q0 -3.565 -3.1 0 Z"></path><g transform="translate(0 13.4)"><g class="foot"><path class="shoe" d="M8.6 2C8.5 2.2 8.4 2.3 8.3 2.3C8.2 2.4 8.1 2.5 8 2.6C7.5 2.9 7 3.1 6.4 3.2C6.1 3.2 5.9 3.2 5.6 3.2C4.7 3.3 3.8 3.2 2.9 3.4C2.9 3.4 2.9 3.5 2.9 3.6C2.5 3.8 2.1 3.9 1.7 4.1C1.5 4.1 1.3 4.2 1.1 4.2C0.9 4.3 0.7 4.3 0.5 4.4C0.4 4.4 0.4 4.4 0.3 4.4C0.2 4.3 0.2 4.3 0.1 4.2C0.1 4.1 0.1 4.1 0 4C0 3.9 0 3.8 -0.1 3.7C-0.1 3.7 -0.1 3.6 -0.1 3.6C-0.1 3.5 -0.1 3.5 -0.1 3.5C-0.3 2.9 -0.5 2.3 -0.7 1.7C-0.7 1.6 -0.8 1.4 -0.8 1.2C-0.8 1.2 -0.8 1.1 -0.8 1.1C-0.5 1.2 -0.3 1.2 0 1.3C0.6 1.3 1.2 1.3 1.7 1.3C1.6 1 1.5 0.8 1.6 0.5C1.6 0.5 1.6 0.5 1.6 0.4C1.6 0.4 1.6 0.4 1.7 0.4C1.7 0.3 1.7 0.3 1.8 0.2C1.9 0.2 2.1 0.2 2.2 0.2C2.4 0.2 2.5 0.3 2.7 0.3L3.2 0.5C3.8 0.7 4.4 0.9 5 1.1C5.5 1.1 6.1 1.1 6.6 1.2C6.9 1.2 7.3 1.2 7.6 1.2C7.8 1.2 7.9 1.2 8.1 1.2C8.2 1.2 8.3 1.2 8.4 1.3C8.5 1.3 8.5 1.4 8.5 1.4C8.5 1.4 8.5 1.5 8.5 1.5C8.6 1.5 8.6 1.6 8.6 1.6C8.6 1.8 8.6 1.9 8.6 2Z"></path><path class="shoe-d" d="M8.5 1.4C8.4 1.5 8.3 1.5 8.2 1.6C7.9 1.8 7.6 1.9 7.3 2C6.7 2.3 6 2.5 5.3 2.6C5 2.6 4.6 2.7 4.3 2.7C4.2 2.7 4.2 2.7 4.1 2.7C4.1 2.4 4.1 2.1 4.1 1.8C4.1 1.7 4.1 1.5 4.1 1.4C4 1.3 4 1.2 3.9 1.1C3.7 1 3.4 0.9 3.2 0.8C2.9 0.7 2.7 0.6 2.4 0.6C2.2 0.5 1.9 0.4 1.7 0.4C1.6 0.4 1.6 0.4 1.6 0.4C2.1 0.6 2.6 0.7 3 0.8C3.3 0.9 3.5 1 3.7 1.1C3.8 1.2 3.9 1.2 4 1.4C4 1.5 4 1.6 4 1.7C4 2 4 2.3 4 2.7C3.7 2.7 3.5 2.7 3.2 2.7C2.8 2.7 2.5 2.7 2.1 2.8C1.8 2.8 1.5 2.9 1.2 3C0.8 3.2 0.3 3.4 -0.1 3.5C-0.1 3.5 -0.1 3.5 -0.1 3.6C0.3 3.5 0.6 3.3 1 3.2C1.3 3.1 1.6 3 1.9 2.9C2.3 2.8 2.6 2.8 3 2.7C3.3 2.7 3.7 2.7 4.1 2.7C4.4 2.7 4.8 2.7 5.1 2.7C5.8 2.6 6.5 2.4 7.1 2.2C7.5 2 7.8 1.9 8.1 1.8C8.2 1.7 8.4 1.6 8.5 1.5C8.5 1.5 8.5 1.4 8.5 1.4Z"></path><path class="sneak" d="M-0.6 2.1 C-0.1 2.7 0.4 3 1.1 3 C1.8 2.95 2.4 2.55 3.2 2.4 C4.4 2.15 5.4 2.2 6.5 2 C7.4 1.8 8 1.5 8.5 1.2 C8.6 1.5 8.6 1.8 8.6 2 C8.5 2.2 8.4 2.3 8.3 2.3 C8.2 2.4 8.1 2.5 8 2.6 C7.5 2.9 7 3.1 6.4 3.2 C5.5 3.25 4.6 3.25 3.7 3.35 C2.8 3.5 2.1 3.9 1.7 4.1 C1.3 4.2 0.7 4.35 0.3 4.4 C0.15 4.25 0.05 4.1 -0.05 3.75 C-0.25 3.2 -0.5 2.6 -0.6 2.1 Z"></path></g></g></g></g></g></g><g class="rise"><g class="carry" transform="translate(2.9 -43.8)"><g class="lift"><g transform="translate(-2.9 43.8)"><path class="coat-f" d="M10.4 -41.9C10.4 -41.7 10.3 -41.6 10.3 -41.5C10.2 -41.4 10.2 -41.2 10.2 -41.1C10 -40.6 9.8 -40.1 9.6 -39.6C9.4 -39.1 9.3 -38.6 9.1 -38.1C9 -37.9 8.9 -37.7 8.8 -37.5C8.7 -37.3 8.5 -37.3 8.3 -37.2C8.2 -37.2 8.1 -37.3 8.1 -37.3C7.9 -37.3 7.8 -37.3 7.6 -37.4C7.5 -37.4 7.3 -37.5 7.1 -37.6C7.1 -37.6 7 -37.6 7 -37.6C6.5 -37.8 6.1 -38 5.7 -38.2C4.8 -38.7 4 -39.2 3.2 -39.8C3 -39.9 2.8 -40 2.7 -40.2C2.5 -40.3 2.3 -40.5 2.2 -40.7C2.1 -40.8 2 -41.1 2 -41.3C2 -41.5 2 -41.8 2.1 -42C2.3 -43 2.7 -43.9 3.1 -44.8C3.3 -45.1 3.5 -45.5 3.9 -45.5C4.2 -45.5 4.4 -45.4 4.5 -45.3C4.8 -45.1 5 -45 5.2 -44.8C5.7 -44.5 6.3 -44.1 6.8 -43.8C7.1 -43.6 7.5 -43.5 7.8 -43.3C8.3 -43.2 8.8 -43 9.2 -42.9C9.4 -42.8 9.6 -42.8 9.8 -42.7C10 -42.6 10.1 -42.5 10.3 -42.4C10.4 -42.2 10.4 -42.1 10.4 -41.9Z"></path><path class="hand-f" d="M15.9 -40.1C15.8 -40 15.7 -39.9 15.5 -40C15.6 -39.9 15.7 -39.8 15.7 -39.8C15.8 -39.7 15.8 -39.6 15.8 -39.5C15.7 -39.4 15.6 -39.4 15.5 -39.4C15.5 -39.4 15.5 -39.4 15.4 -39.3C15.5 -39.3 15.5 -39.3 15.5 -39.2C15.5 -39.1 15.4 -39 15.3 -39C15.2 -38.9 15.1 -38.9 15 -38.9C14.8 -39 14.7 -39 14.6 -39C14.5 -38.8 14.2 -38.8 14 -38.8C13.9 -38.9 13.8 -38.9 13.7 -38.9C13.5 -38.9 13.4 -39 13.3 -39C13.1 -39 12.9 -38.9 12.6 -38.9C12.6 -38.9 12.6 -38.9 12.5 -38.9C12.4 
+<truncated 98863 bytes>
+
+NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.

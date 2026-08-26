@@ -1,0 +1,1044 @@
+---
+import Walker from '../components/Walker.astro';
+import WalkerWoman from '../components/WalkerWoman.astro';
+import WalkerYouth from '../components/WalkerYouth.astro';
+---
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Structure</title>
+  <style>
+    :root {
+      --bg-color: #FDFCF8; /* Warm cream */
+      --text-color: #1A1A1A; /* Charcoal */
+      --text-dim: #888888; /* Medium gray */
+      --accent: #F4B84D; /* Amber / Yellow */
+      --border-color: #E6E4DD; /* Light gray lines */
+      --font-main: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    
+    * { box-sizing: border-box; }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: #FAF8F2;
+      background-image: repeating-linear-gradient(transparent, transparent 3px, rgba(0,0,0,0.03) 4px);
+      color: var(--text-color);
+      font-family: var(--font-main);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      background-color: var(--bg-color);
+      border-left: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0,0,0,0.03);
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 50px;
+      position: relative;
+    }
+
+    /* NAV / HEADER */
+    .nav-header {
+      width: 100%;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-color);
+    }
+    .nav-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -1px;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      background-color: var(--accent);
+      border-radius: 50%;
+    }
+    .nav-cta {
+      background-color: var(--accent);
+      color: #000;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding-top: 80px;
+      padding-bottom: 4px;
+    }
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(35px, 9.5vw, 45px);
+      line-height: 1.14;
+      margin: 0;
+      font-weight: 500;
+      letter-spacing: -0.032em;
+    }
+    .hero-right {
+      padding-top: 18px;
+    }
+    .hero-right p {
+      color: var(--text-dim);
+      font-size: 1.25rem;
+      line-height: 1.6;
+      margin-top: 0;
+      margin-bottom: 2rem;
+      max-width: 44ch;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--accent);
+      color: #000;
+      padding: 0.8rem 1.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+    }
+
+    /* THE STREET */
+    .street-wrapper {
+      margin-top: 0;
+      position: relative;
+      width: 100%;
+      height: 120px;
+      border-bottom: 1px solid var(--border-color);
+      overflow: visible;
+    }
+    
+    .street-labels {
+      position: absolute;
+      top: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .street-labels span:first-child { color: var(--text-color); }
+    .street-labels span.orange { color: var(--accent); }
+
+    .bg-city {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      /* Faint background city with businesses and skyscrapers */
+      background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg"><g stroke="%23E6E4DD" stroke-width="1.5" fill="none"><rect x="20" y="40" width="40" height="80"/><rect x="25" y="45" width="8" height="10"/><rect x="47" y="45" width="8" height="10"/><rect x="25" y="60" width="8" height="10"/><rect x="47" y="60" width="8" height="10"/><rect x="70" y="20" width="50" height="100"/><line x1="70" y1="35" x2="120" y2="35"/><line x1="70" y1="50" x2="120" y2="50"/><rect x="130" y="70" width="50" height="50"/><path d="M125,90 L185,90 L180,80 L130,80 Z"/><rect x="190" y="10" width="40" height="110"/><rect x="200" y="10" width="20" height="110"/><rect x="240" y="45" width="60" height="75"/><rect x="250" y="55" width="15" height="15"/><rect x="275" y="55" width="15" height="15"/><rect x="310" y="60" width="70" height="60"/><path d="M310,60 L330,40 L330,60 M330,60 L350,40 L350,60 M350,60 L370,40 L370,60"/><rect x="390" y="25" width="45" height="95"/><line x1="412" y1="25" x2="412" y2="120"/><rect x="445" y="50" width="55" height="70"/><path d="M440,75 L505,75 L500,65 L445,65 Z"/><rect x="510" y="15" width="50" height="105"/><rect x="520" y="25" width="8" height="15"/><rect x="540" y="25" width="8" height="15"/><rect x="520" y="45" width="8" height="15"/><rect x="540" y="45" width="8" height="15"/><rect x="520" y="65" width="8" height="15"/><rect x="540" y="65" width="8" height="15"/><rect x="570" y="40" width="60" height="80"/><line x1="570" y1="55" x2="630" y2="55"/><line x1="570" y1="70" x2="630" y2="70"/><rect x="640" y="70" width="60" height="50"/><rect x="650" y="80" width="40" height="20"/><text x="655" y="95" font-family="sans-serif" font-size="10" stroke="none" fill="%23E6E4DD">CAFE</text><rect x="710" y="30" width="40" height="90"/><rect x="720" y="30" width="20" height="90"/><rect x="760" y="55" width="35" height="65"/></g></svg>');
+      background-repeat: repeat-x;
+      background-size: 800px 120px;
+      opacity: 0.25; /* Very faint to create deep parallax */
+    }
+
+    .bg-buildings {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      /* Purely tech/AI/Web blocks */
+      background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 640 80" xmlns="http://www.w3.org/2000/svg"><g stroke="%23E6E4DD" stroke-width="2"><g fill="%23E6E4DD" fill-opacity="0.08"><ellipse cx="30" cy="25" rx="16" ry="5"/><ellipse cx="30" cy="40" rx="16" ry="5"/><ellipse cx="30" cy="55" rx="16" ry="5"/><ellipse cx="30" cy="70" rx="16" ry="5"/><rect x="90" y="30" width="70" height="50" rx="4"/><circle cx="200" cy="25" r="5"/><circle cx="185" cy="45" r="5"/><circle cx="215" cy="45" r="5"/><circle cx="190" cy="70" r="5"/><circle cx="210" cy="70" r="5"/><rect x="250" y="20" width="60" height="60" rx="3"/><rect x="340" y="15" width="40" height="65" rx="6"/><rect x="345" y="22" width="30" height="45" rx="2"/><rect x="420" y="30" width="40" height="40"/><rect x="430" y="40" width="20" height="20"/><rect x="560" y="35" width="50" height="45"/></g><path d="M14,25 L14,70 M46,25 L46,70" fill="none"/><line x1="90" y1="42" x2="160" y2="42"/><circle cx="100" cy="36" r="2" fill="%23E6E4DD" fill-opacity="1" stroke="none"/><circle cx="110" cy="36" r="2" fill="%23E6E4DD" fill-opacity="1" stroke="none"/><line x1="200" y1="30" x2="185" y2="40"/><line x1="200" y1="30" x2="215" y2="40"/><line x1="185" y1="50" x2="190" y2="65"/><line x1="185" y1="50" x2="210" y2="65"/><line x1="215" y1="50" x2="210" y2="65"/><text x="255" y="40" font-family="monospace" font-size="14" font-weight="bold" fill="%23E6E4DD" stroke="none" fill-opacity="0.8">%3E_</text><circle cx="360" cy="73" r="3" fill="none"/><line x1="425" y1="30" x2="425" y2="25"/><line x1="435" y1="30" x2="435" y2="25"/><line x1="445" y1="30" x2="445" y2="25"/><line x1="455" y1="30" x2="455" y2="25"/><text x="490" y="65" font-family="monospace" font-size="45" font-weight="bold" fill="%23E6E4DD" stroke="none" fill-opacity="0.6">%7B %7D</text><polyline points="560,65 570,55 580,60 590,40 600,45" fill="none"/></g></svg>');
+      background-repeat: repeat-x;
+      background-size: 640px 80px;
+      opacity: 0.8;
+    }
+    .bg-foreground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      /* Tech nodes/cursors in foreground */
+      background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 400 80" xmlns="http://www.w3.org/2000/svg"><line x1="80" y1="80" x2="80" y2="50" stroke="%23D4D1C0" stroke-width="2"/><circle cx="80" cy="50" r="3" fill="%23F4B84D"/><line x1="280" y1="80" x2="280" y2="40" stroke="%23D4D1C0" stroke-width="2"/><circle cx="280" cy="40" r="3" fill="%23F4B84D"/></svg>');
+      background-repeat: repeat-x;
+      background-size: 400px 80px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .walker-wrapper {
+      cursor: pointer;
+    }
+    .tooltip {
+      position: absolute;
+      bottom: 150px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      color: var(--text-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      z-index: 20;
+    }
+    /* Tech/HUD style indicator line */
+    .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 1px;
+      height: 30px;
+      background: var(--accent);
+      transform: translateX(-50%);
+      margin-top: 6px;
+    }
+    /* Dot at the end of the line */
+    .tooltip::before {
+      content: '';
+      position: absolute;
+      top: calc(100% + 36px);
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+    .tooltip.active {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .team-intro-tooltip {
+      position: absolute;
+      bottom: 150px;
+      left: calc(20% + 28px);
+      transform: translateX(-50%) translateY(10px);
+      font-family: monospace;
+      color: var(--text-color);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: all 0.4s ease;
+      z-index: 30;
+    }
+    .team-intro-tooltip .prompt-arrow {
+      color: var(--accent);
+      font-weight: bold;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    .team-intro-tooltip.active {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .walker-woman-container {
+      position: absolute;
+      bottom: -38px; 
+      left: 20%;
+      transform-origin: bottom center;
+      z-index: 1;
+    }
+    .walker-container {
+      position: absolute;
+      bottom: -38px; 
+      left: calc(20% - 45px);
+      transform-origin: bottom center;
+      z-index: 2;
+    }
+    .walker-youth-container {
+      position: absolute;
+      bottom: -38px; 
+      left: calc(20% + 40px);
+      transform-origin: bottom center;
+      z-index: 3;
+    }
+    
+    .walker-shadow {
+      position: absolute;
+      bottom: 37px;
+      left: 50%;
+      width: 32px;
+      height: 4px;
+      background: var(--text-color);
+      opacity: 0.15;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      z-index: 0;
+    }
+
+    
+    /* SLIDER STYLES */
+    .hero-slider-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .slides-track {
+      display: flex;
+      width: 200%;
+      transition: transform 0.6s cubic-bezier(0.87, 0, 0.13, 1);
+    }
+    .slide {
+      width: 50%;
+      flex-shrink: 0;
+      opacity: 0.3;
+      transition: opacity 0.6s ease;
+    }
+    .slide.active {
+      opacity: 1;
+    }
+    .slider-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-bottom: 40px;
+    }
+    .slider-dots {
+      display: flex;
+      gap: 12px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.3);
+    }
+    .slider-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      padding: 8px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .slider-btn:hover {
+      border-color: var(--text-color);
+    }
+
+    /* AMBER BAR */
+    .status-bar {
+      background-color: var(--accent);
+      padding: 0.5rem 0;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .status-bar .container {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* BODY DOTTED GRID SECTION */
+    .body-content {
+      background-color: #FAF9F4;
+      /* Perfect dot grid */
+      background-image: radial-gradient(#D3D1C8 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0;
+      min-height: 100vh;
+      border-top: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+    
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+      padding-top: 0;
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--border-color);
+      padding: 2.5rem 2rem 2.5rem 0;
+      background-color: rgba(253, 252, 248, 0.5); /* Slight tint to sidebar */
+    }
+    .sidebar h4 {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 1.5px;
+      margin-top: 0;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar li {
+      margin-bottom: 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar li::before {
+      content: '■';
+      font-size: 0.6rem;
+      color: var(--text-color);
+      position: absolute;
+      left: 50px;
+    }
+    .sidebar li span {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      font-weight: 500;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .main-board {
+      padding: 2.5rem 4rem;
+      position: relative; /* Crucial for overlapping notes and cursors */
+    }
+    .main-board h4 {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 1.5px;
+      margin-top: 0;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+    
+    /* CARDS */
+    .cards-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+    .card {
+      width: 260px;
+      position: relative;
+    }
+    .card-title {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 1.5px;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .card-footer {
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      margin-top: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .card-body {
+      background: #FDFCF8;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      padding: 1.5rem;
+      border-radius: 2px;
+    }
+    
+    /* Research Card */
+    .cursor-tag {
+      position: absolute;
+      top: 35px;
+      left: -40px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 10;
+    }
+    .cursor-tag svg {
+      width: 16px;
+      height: 16px;
+    }
+    .cursor-label {
+      background: #111;
+      color: #fff;
+      font-size: 0.6rem;
+      padding: 4px 8px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    .quote {
+      background: #F5F4EE;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-color);
+      margin: 0 0 1.5rem 0;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .stats strong {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .stats span {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      padding-left: 14px;
+    }
+
+    /* Wireframe Card */
+    .wireframe-box { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .wf-header { height: 25px; background: #EFEFEA; border: 1px dashed #D3D1C8; }
+    .wf-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; height: 50px; }
+    .wf-split div { background: #EFEFEA; border: 1px dashed #D3D1C8; }
+
+    /* Shipped Card */
+    .shipped-box { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .sh-line { height: 16px; background: #EFEFEA; }
+    .sh-line.black { background: #111; }
+    .sh-line.gray { width: 90%; }
+    .sh-line.thin { width: 40%; height: 8px; }
+    .sh-btn { height: 16px; width: 40px; background: #111; align-self: flex-end; margin-top: 10px; }
+
+    /* Sticky Note */
+    .sticky-note {
+      position: absolute;
+      top: 260px;
+      left: 100px;
+      background: #D2E4F0;
+      padding: 1.5rem;
+      width: 200px;
+      font-size: 0.85rem;
+      color: #33506B;
+      transform: rotate(-3deg);
+      box-shadow: 2px 8px 16px rgba(0,0,0,0.06);
+      z-index: 20;
+      font-weight: 500;
+      line-height: 1.4;
+      border-radius: 2px;
+    }
+    
+    /* FOOTER */
+    .footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      color: var(--text-dim);
+      background: var(--bg-color);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+<div class="site-wrapper">
+
+  <!-- HEADER -->
+  <header class="nav-header">
+    <div class="container">
+      <div class="logo">pleurat</div>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#" class="active">Welcome</a>
+          <a href="#">Work</a>
+          <a href="#">AI</a>
+          <a href="#">Profile</a>
+          <a href="#">◑</a>
+        </nav>
+        <a href="#" class="nav-cta">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- HERO SLIDER -->
+    <div class="hero-slider-wrapper">
+      <div class="slides-track" id="hero-track">
+        
+        <!-- SLIDE 1 (Current Animation) -->
+        <div class="slide active">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-content">
+        <h1>I design apps, websites,<br>and <span style="color:var(--text-dim)">AI-powered systems</span></h1>
+        <div class="hero-right">
+          <p>10+ years designing the systems, brands and AI workflows behind products people actually use, serving millions of users every day.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn">View selected work ↗</a>
+            <a href="#" class="btn btn-outline">About me ↗</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- THE STREET -->
+      <div class="street-wrapper">
+        <div class="street-labels">
+          <div></div>
+          <div>NEXT PROJECTS 📍</div>
+        </div>
+        <div class="bg-wrapper" style="position:absolute; width:100%; height:100%; bottom:0; left:0; overflow:hidden;">
+          <div class="bg-city layer-farthest"></div>
+          <div class="bg-buildings layer-far"></div>
+          <div class="bg-foreground layer-near"></div>
+        </div>
+        
+        <div class="team-intro-tooltip">
+          <span class="prompt-arrow">&gt;_</span> CONOCE A NUESTRO EQUIPO
+        </div>
+
+        <div class="walker-woman-container walker-wrapper">
+          <div class="tooltip">Diseño & Creatividad</div>
+          <WalkerWoman />
+          <div class="walker-shadow" id="woman-shadow"></div>
+        </div>
+        <div class="walker-container walker-wrapper">
+          <div class="tooltip">Ingeniería & Desarrollo</div>
+          <Walker />
+          <div class="walker-shadow" id="man-shadow"></div>
+        </div>
+        <div class="walker-youth-container walker-wrapper">
+          <div class="tooltip">QA, Pruebas & Validaciones</div>
+          <WalkerYouth />
+          <div class="walker-shadow" id="youth-shadow"></div>
+        </div>
+      </div>
+    </section>
+        </div>
+
+        <!-- SLIDE 2 (Placeholder) -->
+        <div class="slide">
+          <section class="hero container">
+            <div class="hero-content">
+              <h1>Diseñamos el futuro con <br><span class="highlight">Inteligencia Artificial</span></h1>
+              <div class="hero-right">
+                <p>Nuestras soluciones escalables automatizan procesos complejos y potencian tu negocio para la era digital.</p>
+                <div class="hero-actions">
+                  <a href="#" class="btn">Ver Casos de Éxito ↗</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="street-wrapper" style="display:flex; align-items:center; justify-content:center; border: 1px dashed var(--border-color);">
+              <span style="font-family:monospace; color:var(--text-dim);">>_ ESPACIO PARA ANIMACIÓN 2</span>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="slider-controls container">
+        <button class="slider-btn" id="prev-slide">← Anterior</button>
+        <div class="slider-dots" id="slider-dots">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+        </div>
+        <button class="slider-btn" id="next-slide">Siguiente →</button>
+      </div>
+    </div>
+
+
+    <!-- AMBER STATUS BAR -->
+    <div class="status-bar">
+      <div class="container">
+        <div>■ ■ ■ PORTFOLIO / WORKSPACE / PRODUCT</div>
+        <div>■ READY</div>
+      </div>
+    </div>
+
+    <!-- BODY GRID -->
+    <section class="body-content">
+      <div class="container grid-layout">
+        <aside class="sidebar">
+          <h4>EXPERTISE</h4>
+          <ul>
+            <li>Workspace<span>RENCH - LIVE</span></li>
+            <li>AI Workflow<span>AGENTS - DAILY</span></li>
+            <li>Design System<span>LIBRARY - 12 PARTS</span></li>
+            <li>Product Design<span>END TO END - 8+ YRS</span></li>
+          </ul>
+        </aside>
+        
+        <div class="main-board">
+           <h4>PRODUCT DESIGN</h4>
+           
+           <div class="cards-grid">
+             <!-- Card 1: Research -->
+             <div class="card">
+               <!-- Pleurat Cursor Tag Overlapping -->
+               <div class="cursor-tag">
+                 <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M4 4l5.5 16.5L13 14l6.5-6.5L4 4z" fill="black"/></svg>
+                 <div class="cursor-label">Pleurat</div>
+               </div>
+               
+               <div class="card-title">RESEARCH</div>
+               <div class="card-body">
+                 <p class="quote">drivers can't find the next pickup</p>
+                 <div class="stats">
+                   <strong>● 14 Interviews · 3 patterns</strong>
+                   <span>Route first, list second</span>
+                 </div>
+               </div>
+             </div>
+
+             <!-- Card 2: Wireframe -->
+             <div class="card">
+               <div class="card-title">WIREFRAME</div>
+               <div class="card-body wireframe-box">
+                 <div class="wf-header"></div>
+                 <div class="wf-split">
+                   <div class="wf-left"></div>
+                   <div class="wf-right"></div>
+                 </div>
+               </div>
+               <div class="card-footer">V3 - AFTER THE THIRD ROUND</div>
+             </div>
+
+             <!-- Card 3: Shipped -->
+             <div class="card">
+               <div class="card-title">SHIPPED</div>
+               <div class="card-body shipped-box">
+                 <div class="sh-line black"></div>
+                 <div class="sh-line gray"></div>
+                 <div class="sh-line thin"></div>
+                 <div class="sh-btn"></div>
+               </div>
+               <div class="card-footer">LIVE</div>
+             </div>
+           </div>
+
+           <!-- Overlapping Sticky Note -->
+           <div class="sticky-note">
+             Watch fourteen people miss the same thing, then move it.
+           </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Octupass Studio.</p>
+    </div>
+  </footer>
+
+</div>
+
+    <script>
+      import gsap from "gsap";
+
+      let time = 0;
+      let walkPhase = 0;
+      
+      let scrollVelocity = 0;
+      let lastScroll = window.scrollY;
+
+      // Track scroll velocity
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.scrollY;
+        scrollVelocity = currentScroll - lastScroll;
+        lastScroll = currentScroll;
+      });
+
+      // States for additional animations
+      const charStates = {
+        youth: { jumpY: 0, extraArmRot: 0 },
+        woman: { extraArmRot: 0, scaleX: 1, hopY: 0 },
+        man:   { extraArmRot: 0, jumpY: 0 }
+      };
+
+      const characters = [
+        { 
+          id: 'youth', 
+          el: document.querySelector('.walker-youth-container .tooltip'),
+          action: () => {
+            gsap.to(charStates.youth, { extraArmRot: -150, yoyo: true, repeat: 1, duration: 0.5, ease: "power1.inOut" });
+            gsap.to(charStates.youth, { jumpY: -25, yoyo: true, repeat: 1, duration: 0.25, ease: "sine.inOut" });
+          }
+        },
+        { 
+          id: 'woman', 
+          el: document.querySelector('.walker-woman-container .tooltip'),
+          action: () => {
+            // Waving hand
+            gsap.to(charStates.woman, { extraArmRot: -160, duration: 0.3, ease: "power1.out" });
+            gsap.to(charStates.woman, { extraArmRot: -120, yoyo: true, repeat: 3, duration: 0.2, delay: 0.3 });
+            gsap.to(charStates.woman, { extraArmRot: 0, duration: 0.3, delay: 0.9, ease: "power1.in" });
+          }
+        },
+        { 
+          id: 'man', 
+          el: document.querySelector('.walker-container .tooltip'),
+          action: () => {
+            // Hand to forehead, stays for a moment
+            gsap.to(charStates.man, { extraArmRot: -140, duration: 0.5, ease: "power1.inOut" });
+            gsap.to(charStates.man, { extraArmRot: 0, duration: 0.5, delay: 1.5, ease: "power1.inOut" });
+          }
+        }
+      ];
+
+      // Auto-cycle tooltips and animations
+      let cycleIndex = -1; // -1 is the intro state
+      
+      function runCycle() {
+        // Hide all tooltips
+        document.querySelectorAll('.tooltip, .team-intro-tooltip').forEach(t => t?.classList.remove('active'));
+        
+        if (cycleIndex === -1) {
+          // Show intro
+          const introEl = document.querySelector('.team-intro-tooltip');
+          if(introEl) introEl.classList.add('active');
+        } else {
+          // Show current tooltip
+          const char = characters[cycleIndex];
+          if(char.el) char.el.classList.add('active');
+          
+          // Trigger action
+          char.action();
+        }
+
+        // Next character or back to intro
+        cycleIndex++;
+        if (cycleIndex >= characters.length) {
+          cycleIndex = -1; 
+        }
+      }
+
+      // Entrance Animation
+      gsap.from(".walker-wrapper", {
+        x: -800,
+        opacity: 0,
+        duration: 3.5,
+        ease: "power2.out",
+        stagger: 0.1, // Slight stagger so they don't look perfectly robotic
+        onComplete: () => {
+          runCycle(); // Trigger intro text
+          setInterval(runCycle, 4000); // Start the cycle
+        }
+      });
+
+      
+      // SLIDER LOGIC
+      const track = document.getElementById('hero-track');
+      const prevBtn = document.getElementById('prev-slide');
+      const nextBtn = document.getElementById('next-slide');
+      const dots = document.querySelectorAll('.dot');
+      const slides = document.querySelectorAll('.slide');
+      let currentSlide = 0;
+      const totalSlides = slides.length;
+
+      function updateSlider() {
+        track.style.transform = `translateX(-${currentSlide * 50}%)`;
+        slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      }
+
+      nextBtn.addEventListener('click', () => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateSlider();
+      });
+
+      prevBtn.addEventListener('click', () => {
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        updateSlider();
+      });
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          currentSlide = parseInt(e.target.dataset.index);
+          updateSlider();
+        });
+      });
+
+      gsap.ticker.add((tickerTime, deltaTime, frame) => {
+        // Friction to dampen scroll velocity
+        scrollVelocity *= 0.85;
+
+        // Base speed
+        const baseSpeed = 1;
+        
+        // Time increment depends on baseSpeed + any scroll velocity
+        const timeIncrement = (deltaTime / 1000) * baseSpeed + (scrollVelocity * 0.003);
+        
+        time += timeIncrement;
+        walkPhase += timeIncrement * 1.2; // Smooth calm speed
+
+        // Move backgrounds (parallax)
+        gsap.set(".layer-farthest", { backgroundPositionX: -time * 3 }); // City moves slowest
+        gsap.set(".layer-far", { backgroundPositionX: -time * 6 }); // Tech blocks medium
+        gsap.set(".layer-near", { backgroundPositionX: -time * 12 }); // Foreground fastest
+
+        const legAngle = 35;
+        const kneeAngle = 60;
+        const armAngle = 25;
+
+        // --- MAN ANIMATION ---
+        const hipF = Math.sin(walkPhase) * legAngle;
+        const hipB = Math.sin(walkPhase + Math.PI) * legAngle;
+        const kneeF = Math.max(0, Math.sin(walkPhase - Math.PI/4)) * kneeAngle;
+        const kneeB = Math.max(0, Math.sin(walkPhase + Math.PI - Math.PI/4)) * kneeAngle;
+
+        gsap.set("#char-leg-front", { rotation: hipF });
+        gsap.set("#char-leg-back", { rotation: hipB });
+        gsap.set("#char-knee-front", { rotation: kneeF });
+        gsap.set("#char-knee-back", { rotation: kneeB });
+        
+        // Arms (opposite to legs) + extra animation
+        gsap.set("#char-arm-front", { rotation: Math.sin(walkPhase + Math.PI) * armAngle + charStates.man.extraArmRot });
+        gsap.set("#char-arm-back", { rotation: Math.sin(walkPhase) * armAngle });
+        
+        const footF = -hipF * 0.6 + kneeF * 0.4;
+        const footB = -hipB * 0.6 + kneeB * 0.4;
+        gsap.set("#char-foot-front", { rotation: footF });
+        gsap.set("#char-foot-back", { rotation: footB });
+        
+        const bobY = Math.cos(walkPhase * 2) * -3; 
+        const torsoRot = Math.sin(walkPhase) * 2; 
+
+        gsap.set("#char-bob", { y: bobY });
+        gsap.set("#char-torso", { rotation: torsoRot, transformOrigin: "bottom center" });
+
+        // --- WOMAN ANIMATION ---
+        const walkPhaseWoman = walkPhase - 0.7; 
+        
+        const hipFW = Math.sin(walkPhaseWoman) * legAngle;
+        const hipBW = Math.sin(walkPhaseWoman + Math.PI) * legAngle;
+        const kneeFW = Math.max(0, Math.sin(walkPhaseWoman - Math.PI/4)) * kneeAngle;
+        const kneeBW = Math.max(0, Math.sin(walkPhaseWoman + Math.PI - Math.PI/4)) * kneeAngle;
+
+        gsap.set("#woman-leg-front", { rotation: hipFW });
+        gsap.set("#woman-leg-back", { rotation: hipBW });
+        gsap.set("#woman-knee-front", { rotation: kneeFW });
+        gsap.set("#woman-knee-back", { rotation: kneeBW });
+        
+        gsap.set("#woman-arm-front", { rotation: Math.sin(walkPhaseWoman + Math.PI) * armAngle + charStates.woman.extraArmRot });
+        gsap.set("#woman-arm-back", { rotation: Math.sin(walkPhaseWoman) * armAngle });
+        
+        const footFW = -hipFW * 0.6 + kneeFW * 0.4;
+        const footBW = -hipBW * 0.6 + kneeBW * 0.4;
+        gsap.set("#woman-foot-front", { rotation: footFW });
+        gsap.set("#woman-foot-back", { rotation: footBW });
+        
+        const bobYW = (Math.cos(walkPhaseWoman * 2) * -3) + charStates.woman.hopY; 
+        const torsoRotW = Math.sin(walkPhaseWoman) * 2; 
+
+        gsap.set("#woman-bob", { y: bobYW, scaleX: charStates.woman.scaleX, transformOrigin: "center center" });
+        gsap.set("#woman-torso", { rotation: torsoRotW, transformOrigin: "bottom center" });
+
+        // --- YOUTH ANIMATION ---
+        const walkPhaseYouth = walkPhase + 0.5; 
+        const youthArmAngle = 35; 
+        
+        const hipFY = Math.sin(walkPhaseYouth) * legAngle;
+        const hipBY = Math.sin(walkPhaseYouth + Math.PI) * legAngle;
+        const kneeFY = Math.max(0, Math.sin(walkPhaseYouth - Math.PI/4)) * kneeAngle;
+        const kneeBY = Math.max(0, Math.sin(walkPhaseYouth + Math.PI - Math.PI/4)) * kneeAngle;
+
+        gsap.set("#youth-leg-front", { rotation: hipFY });
+        gsap.set("#youth-leg-back", { rotation: hipBY });
+        gsap.set("#youth-knee-front", { rotation: kneeFY });
+        gsap.set("#youth-knee-back", { rotation: kneeBY });
+        
+        gsap.set("#youth-arm-front", { rotation: Math.sin(walkPhaseYouth + Math.PI) * youthArmAngle + charStates.youth.extraArmRot });
+        gsap.set("#youth-arm-back", { rotation: Math.sin(walkPhaseYouth) * youthArmAngle });
+        
+        const footFY = -hipFY * 0.6 + kneeFY * 0.4;
+        const footBY = -hipBY * 0.6 + kneeBY * 0.4;
+        gsap.set("#youth-foot-front", { rotation: footFY });
+        gsap.set("#youth-foot-back", { rotation: footBY });
+        
+        const bobYY = (Math.cos(walkPhaseYouth * 2) * -3) + charStates.youth.jumpY; 
+        const torsoRotY = Math.sin(walkPhaseYouth) * 3; 
+
+        gsap.set("#youth-bob", { y: bobYY });
+        gsap.set("#youth-torso", { rotation: torsoRotY, transformOrigin: "bottom center" });
+
+        // SHADOW ANIMATIONS
+        // Man shadow
+        let manShadow = Math.max(0.1, 1 + ((bobY + charStates.man.jumpY) / 20));
+        gsap.set("#man-shadow", { scaleX: manShadow, scaleY: manShadow, opacity: 0.15 * manShadow });
+        
+        // Woman shadow
+        let womanShadow = Math.max(0.1, 1 + (bobYW / 20));
+        gsap.set("#woman-shadow", { scaleX: womanShadow, scaleY: womanShadow, opacity: 0.15 * womanShadow });
+        
+        // Youth shadow
+        let youthShadow = Math.max(0.1, 1 + (bobYY / 20));
+        gsap.set("#youth-shadow", { scaleX: youthShadow, scaleY: youthShadow, opacity: 0.15 * youthShadow });
+      });
+    </script>
+
+</body>
+</html>

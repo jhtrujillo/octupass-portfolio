@@ -1,0 +1,72 @@
+<svg width="60" height="69" viewBox="-50 0 100 115" class="walker-svg" overflow="visible">
+  <defs>
+    <!-- Basic styling for the stickman/shapes -->
+    <style>
+      .w-skin { fill: #FFD3B6; } /* Slightly different skin color */
+      .w-clothes { fill: #D67A8C; stroke: #A85A69; stroke-width: 2; stroke-linejoin: round; } /* Pink/Rose clothes */
+      .w-shoe { fill: #F4F1DE; stroke: #1A1A1A; stroke-width: 1.5; } /* Light shoes */
+      .w-joint { fill: #A85A69; }
+      .w-bag { fill: #487A9A; stroke: #325A75; stroke-width: 2; } /* Teal bag */
+      .w-hair { fill: #4A3020; } /* Brown hair */
+    </style>
+  </defs>
+
+  <!-- The bobbing container that moves up and down -->
+  <g id="woman-bob" transform="translate(0, 50)">
+    
+    <!-- BACK ARM -->
+    <g id="woman-arm-back" class="w-clothes" transform="translate(0, -20)">
+      <line x1="0" y1="0" x2="0" y2="25" stroke-width="5" stroke-linecap="round" />
+      <circle cx="0" cy="25" r="3.5" class="w-skin" stroke="none" />
+    </g>
+
+    <!-- BACK LEG -->
+    <g id="woman-leg-back" transform="translate(0, 15)">
+      <line x1="0" y1="0" x2="0" y2="20" class="w-clothes" stroke-width="7" stroke-linecap="round" />
+      <!-- KNEE BACK -->
+      <g id="woman-knee-back" transform="translate(0, 20)">
+        <circle cx="0" cy="0" r="3" class="w-joint" />
+        <line x1="0" y1="0" x2="0" y2="20" class="w-clothes" stroke-width="5" stroke-linecap="round" />
+        <!-- FOOT BACK -->
+        <g id="woman-foot-back" transform="translate(0, 20)">
+          <path d="M-4,0 L10,0 C12,0 12,4 10,4 L-4,4 Z" class="w-shoe" />
+        </g>
+      </g>
+    </g>
+
+    <!-- BACKPACK & TORSO & HEAD -->
+    <g id="woman-torso">
+      <!-- Tote bag or small backpack -->
+      <rect x="-18" y="-20" width="12" height="28" rx="4" class="w-bag" />
+      <!-- Torso -->
+      <rect x="-10" y="-30" width="20" height="48" rx="8" class="w-clothes" />
+      <!-- Hair back / Shoulder length -->
+      <path d="M-11,-45 L-12,-26 Q-5,-25 2,-27 L5,-40 Z" class="w-hair" />
+      <!-- Head -->
+      <circle cx="0" cy="-45" r="11" class="w-skin" />
+      <!-- Hair top -->
+      <path d="M-11,-45 Q-11,-58 0,-56 Q11,-58 11,-45 Z" class="w-hair" />
+    </g>
+
+    <!-- FRONT LEG -->
+    <g id="woman-leg-front" transform="translate(0, 15)">
+      <line x1="0" y1="0" x2="0" y2="20" class="w-clothes" stroke-width="7" stroke-linecap="round" />
+      <!-- KNEE FRONT -->
+      <g id="woman-knee-front" transform="translate(0, 20)">
+        <circle cx="0" cy="0" r="3" class="w-joint" />
+        <line x1="0" y1="0" x2="0" y2="20" class="w-clothes" stroke-width="5" stroke-linecap="round" />
+        <!-- FOOT FRONT -->
+        <g id="woman-foot-front" transform="translate(0, 20)">
+          <path d="M-4,0 L10,0 C12,0 12,4 10,4 L-4,4 Z" class="w-shoe" />
+        </g>
+      </g>
+    </g>
+
+    <!-- FRONT ARM -->
+    <g id="woman-arm-front" class="w-clothes" transform="translate(0, -20)">
+      <line x1="0" y1="0" x2="0" y2="25" stroke-width="5" stroke-linecap="round" />
+      <circle cx="0" cy="25" r="3.5" class="w-skin" stroke="none" />
+    </g>
+
+  </g>
+</svg>

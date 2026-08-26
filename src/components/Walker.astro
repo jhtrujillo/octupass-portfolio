@@ -1,0 +1,67 @@
+<svg width="60" height="69" viewBox="-50 0 100 115" class="walker-svg" overflow="visible">
+  <defs>
+    <!-- Basic styling for the stickman/shapes -->
+    <style>
+      .skin { fill: #FFDCB8; } /* Skin color */
+      .clothes { fill: #3A4F41; stroke: #2A3A30; stroke-width: 2; stroke-linejoin: round; } /* Green jacket/pants */
+      .shoe { fill: #E6E4DD; stroke: #1A1A1A; stroke-width: 1.5; } /* White sneakers */
+      .joint { fill: #2A3A30; }
+      .backpack { fill: #F4B84D; stroke: #D2952E; stroke-width: 2; } /* Amber backpack */
+      .hair { fill: #2E2520; } /* Dark brown hair */
+    </style>
+  </defs>
+
+  <!-- The bobbing container that moves up and down -->
+  <g id="char-bob" transform="translate(0, 50)">
+    
+    <!-- BACK ARM -->
+    <g id="char-arm-back" class="clothes" transform="translate(0, -20)">
+      <line x1="0" y1="0" x2="0" y2="25" stroke-width="6" stroke-linecap="round" />
+      <circle cx="0" cy="25" r="4" class="skin" stroke="none" />
+    </g>
+
+    <!-- BACK LEG -->
+    <g id="char-leg-back" transform="translate(0, 15)">
+      <line x1="0" y1="0" x2="0" y2="20" class="clothes" stroke-width="8" stroke-linecap="round" />
+      <!-- KNEE BACK -->
+      <g id="char-knee-back" transform="translate(0, 20)">
+        <circle cx="0" cy="0" r="3" class="joint" />
+        <line x1="0" y1="0" x2="0" y2="20" class="clothes" stroke-width="6" stroke-linecap="round" />
+        <!-- FOOT BACK -->
+        <g id="char-foot-back" transform="translate(0, 20)">
+          <path d="M-4,0 L10,0 C12,0 12,4 10,4 L-4,4 Z" class="shoe" />
+        </g>
+      </g>
+    </g>
+
+    <!-- BACKPACK & TORSO & HEAD -->
+    <g id="char-torso">
+      <rect x="-22" y="-25" width="15" height="35" rx="5" class="backpack" />
+      <rect x="-12" y="-30" width="24" height="50" rx="10" class="clothes" />
+      <circle cx="0" cy="-45" r="12" class="skin" />
+      <!-- Military cut / Buzz cut -->
+      <path d="M-9,-52 A 12 12 0 0 1 9,-52 Q0,-58 -9,-52 Z" class="hair" />
+    </g>
+
+    <!-- FRONT LEG -->
+    <g id="char-leg-front" transform="translate(0, 15)">
+      <line x1="0" y1="0" x2="0" y2="20" class="clothes" stroke-width="8" stroke-linecap="round" />
+      <!-- KNEE FRONT -->
+      <g id="char-knee-front" transform="translate(0, 20)">
+        <circle cx="0" cy="0" r="3" class="joint" />
+        <line x1="0" y1="0" x2="0" y2="20" class="clothes" stroke-width="6" stroke-linecap="round" />
+        <!-- FOOT FRONT -->
+        <g id="char-foot-front" transform="translate(0, 20)">
+          <path d="M-4,0 L10,0 C12,0 12,4 10,4 L-4,4 Z" class="shoe" />
+        </g>
+      </g>
+    </g>
+
+    <!-- FRONT ARM -->
+    <g id="char-arm-front" class="clothes" transform="translate(0, -20)">
+      <line x1="0" y1="0" x2="0" y2="25" stroke-width="6" stroke-linecap="round" />
+      <circle cx="0" cy="25" r="4" class="skin" stroke="none" />
+    </g>
+
+  </g>
+</svg>

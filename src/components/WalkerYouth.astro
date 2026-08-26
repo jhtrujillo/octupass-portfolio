@@ -1,0 +1,72 @@
+<svg width="60" height="69" viewBox="-50 0 100 115" class="walker-svg" overflow="visible">
+  <defs>
+    <style>
+      .y-skin { fill: #FFE0C2; } 
+      .y-hoodie { fill: #4A90E2; stroke: #3567A3; stroke-width: 2; stroke-linejoin: round; } 
+      .y-pants { fill: #333333; stroke: #1A1A1A; stroke-width: 2; stroke-linecap: round; } 
+      .y-shoe { fill: #FFFFFF; stroke: #D4D1C0; stroke-width: 1.5; } /* crisp white sneakers */
+      .y-joint { fill: #1A1A1A; }
+      .y-cap { fill: #222222; stroke: #111111; stroke-width: 2; } /* Black cap */
+      .y-hair { fill: #1A1A1A; } 
+    </style>
+  </defs>
+
+  <g id="youth-bob" transform="translate(0, 50)">
+    
+    <!-- BACK ARM -->
+    <g id="youth-arm-back" class="y-hoodie" transform="translate(0, -20)">
+      <line x1="0" y1="0" x2="0" y2="25" stroke-width="6" stroke-linecap="round" />
+      <!-- Hand (in pocket or just skin) -->
+      <circle cx="0" cy="25" r="4" class="y-skin" stroke="none" />
+    </g>
+
+    <!-- BACK LEG -->
+    <g id="youth-leg-back" transform="translate(0, 15)">
+      <line x1="0" y1="0" x2="0" y2="20" class="y-pants" stroke-width="8" />
+      <g id="youth-knee-back" transform="translate(0, 20)">
+        <circle cx="0" cy="0" r="3.5" class="y-joint" />
+        <line x1="0" y1="0" x2="0" y2="20" class="y-pants" stroke-width="6" stroke-linecap="round" />
+        <g id="youth-foot-back" transform="translate(0, 20)">
+          <!-- Sneaker -->
+          <path d="M-4,0 L11,0 C13,0 13,4 11,4 L-4,4 Z" class="y-shoe" />
+        </g>
+      </g>
+    </g>
+
+    <!-- TORSO & HEAD -->
+    <g id="youth-torso">
+      <!-- Hoodie Torso -->
+      <rect x="-11" y="-28" width="22" height="46" rx="8" class="y-hoodie" />
+      <!-- Hood resting on back -->
+      <path d="M-11,-25 Q-16,-15 -10,-10 Z" class="y-hoodie" />
+      
+      <!-- Head -->
+      <circle cx="0" cy="-45" r="11" class="y-skin" />
+      
+      <!-- Cap -->
+      <!-- Cap Dome -->
+      <path d="M-11.5,-44 A 11.5 11.5 0 0 1 11.5,-44 Z" class="y-cap" />
+      <!-- Cap Brim (pointing forward/right) -->
+      <path d="M8,-44 L20,-44" fill="none" stroke="#222222" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+
+    <!-- FRONT LEG -->
+    <g id="youth-leg-front" transform="translate(0, 15)">
+      <line x1="0" y1="0" x2="0" y2="20" class="y-pants" stroke-width="8" />
+      <g id="youth-knee-front" transform="translate(0, 20)">
+        <circle cx="0" cy="0" r="3.5" class="y-joint" />
+        <line x1="0" y1="0" x2="0" y2="20" class="y-pants" stroke-width="6" stroke-linecap="round" />
+        <g id="youth-foot-front" transform="translate(0, 20)">
+          <path d="M-4,0 L11,0 C13,0 13,4 11,4 L-4,4 Z" class="y-shoe" />
+        </g>
+      </g>
+    </g>
+
+    <!-- FRONT ARM -->
+    <g id="youth-arm-front" class="y-hoodie" transform="translate(0, -20)">
+      <line x1="0" y1="0" x2="0" y2="25" stroke-width="6" stroke-linecap="round" />
+      <circle cx="0" cy="25" r="4" class="y-skin" stroke="none" />
+    </g>
+
+  </g>
+</svg>
